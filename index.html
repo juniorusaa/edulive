@@ -7,226 +7,378 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
-:root{--bg:#f8fafc;--dark:#0f172a;--card:#ffffff;--border:#e2e8f0;--accent:#4f46e5;--accent2:#7c3aed;--green:#059669;--blue:#0284c7;--orange:#d97706;--red:#dc2626;--text:#1e293b;--muted:#64748b;--soft:#f1f5f9;}
+:root{--bg:#f8fafc;--dark:#0f172a;--card:#fff;--border:#e2e8f0;--accent:#4f46e5;--accent2:#7c3aed;--green:#059669;--blue:#0284c7;--orange:#d97706;--red:#dc2626;--text:#1e293b;--muted:#64748b;--soft:#f1f5f9;}
 html{scroll-behavior:smooth;}
 body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;overflow-x:hidden;}
 
 /* NAV */
-nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:.85rem 5%;display:flex;align-items:center;justify-content:space-between;background:rgba(248,250,252,.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
-.logo{font-family:'Plus Jakarta Sans',sans-serif;font-size:1.2rem;font-weight:800;color:var(--dark);display:flex;align-items:center;gap:.4rem;}
-.logo-icon{width:30px;height:30px;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:.85rem;}
-.nav-links{display:flex;gap:2rem;}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:.85rem 5%;display:flex;align-items:center;justify-content:space-between;background:rgba(248,250,252,.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
+.logo{font-family:'Plus Jakarta Sans',sans-serif;font-size:1.2rem;font-weight:800;color:var(--dark);display:flex;align-items:center;gap:.5rem;}
+.logo-icon{width:32px;height:32px;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:9px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:.9rem;}
+.nav-links{display:flex;gap:1.8rem;}
 .nav-links a{color:var(--muted);text-decoration:none;font-size:.85rem;font-weight:500;transition:color .2s;}
 .nav-links a:hover{color:var(--accent);}
-.nav-right{display:flex;gap:.7rem;align-items:center;}
+.nav-right{display:flex;gap:.6rem;align-items:center;}
 .btn-ghost{padding:.5rem 1.1rem;border:1.5px solid var(--border);color:var(--text);background:#fff;border-radius:8px;font-size:.82rem;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s;}
 .btn-ghost:hover{border-color:var(--accent);color:var(--accent);}
-.btn-nav{padding:.5rem 1.2rem;background:var(--accent);color:#fff;border:none;border-radius:8px;font-size:.82rem;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s;}
+.btn-nav{padding:.5rem 1.3rem;background:var(--accent);color:#fff;border:none;border-radius:8px;font-size:.82rem;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s;}
 .btn-nav:hover{background:var(--accent2);}
-.ham{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;}
-.ham span{display:block;width:22px;height:2px;background:var(--dark);border-radius:2px;}
-.mob-nav{display:none;position:fixed;top:60px;left:0;right:0;background:#fff;border-bottom:1px solid var(--border);z-index:99;padding:1.5rem 5%;flex-direction:column;gap:.8rem;box-shadow:0 8px 24px rgba(0,0,0,.08);}
+.ham{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:.3rem;}
+.ham span{display:block;width:22px;height:2px;background:var(--dark);border-radius:2px;transition:all .3s;}
+.mob-nav{display:none;position:fixed;top:60px;left:0;right:0;background:#fff;border-bottom:1px solid var(--border);z-index:199;padding:1.5rem 5%;flex-direction:column;gap:.8rem;box-shadow:0 8px 24px rgba(0,0,0,.08);}
 .mob-nav.open{display:flex;}
-.mob-nav a{color:var(--text);text-decoration:none;font-size:.95rem;padding:.6rem 0;border-bottom:1px solid var(--border);}
-.mob-nav .btn-nav{width:100%;text-align:center;margin-top:.5rem;}
+.mob-nav a{color:var(--text);text-decoration:none;font-size:.95rem;padding:.65rem 0;border-bottom:1px solid var(--border);}
+.mob-nav .btn-nav{width:100%;text-align:center;padding:.8rem;margin-top:.5rem;}
+
+/* TABS */
+.tab-bar{display:flex;background:var(--dark);border-bottom:1px solid rgba(255,255,255,.08);overflow-x:auto;}
+.tab-btn{padding:.7rem 1.4rem;font-size:.8rem;font-weight:600;color:rgba(255,255,255,.4);cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;transition:all .2s;background:none;border-top:none;border-left:none;border-right:none;font-family:'Inter',sans-serif;}
+.tab-btn.active{color:#fff;border-bottom-color:var(--accent);}
+.tab-btn:hover{color:rgba(255,255,255,.8);}
+.tab-content{display:none;}
+.tab-content.active{display:block;}
 
 /* HERO */
-#hero{min-height:100vh;display:flex;align-items:center;padding:7rem 5% 5rem;background:linear-gradient(160deg,#f8fafc 0%,#eef2ff 50%,#f8fafc 100%);position:relative;overflow:hidden;}
-.hero-bg-circle{position:absolute;border-radius:50%;pointer-events:none;}
-.hbc1{width:600px;height:600px;background:radial-gradient(circle,rgba(79,70,229,.08),transparent 70%);top:-200px;right:-100px;}
-.hbc2{width:400px;height:400px;background:radial-gradient(circle,rgba(124,58,237,.06),transparent 70%);bottom:-100px;left:5%;}
-.hero-inner{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;max-width:1200px;margin:0 auto;width:100%;position:relative;z-index:1;}
-.hero-badge{display:inline-flex;align-items:center;gap:.5rem;padding:.35rem .9rem;background:#eef2ff;border:1px solid #c7d2fe;border-radius:999px;font-size:.72rem;font-weight:700;color:var(--accent);margin-bottom:1.5rem;letter-spacing:.05em;}
-.hero-badge span{width:6px;height:6px;border-radius:50%;background:var(--green);animation:blink 1.5s infinite;}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
-h1{font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(2.2rem,4.5vw,3.6rem);font-weight:800;line-height:1.15;color:var(--dark);margin-bottom:1.2rem;}
+#hero{min-height:100vh;display:flex;align-items:center;padding:7rem 5% 5rem;background:linear-gradient(160deg,#f8fafc 0%,#eef2ff 60%,#fdf4ff 100%);position:relative;overflow:hidden;}
+.hero-blob{position:absolute;pointer-events:none;border-radius:50%;filter:blur(80px);}
+.hb1{width:700px;height:700px;background:rgba(79,70,229,.07);top:-200px;right:-150px;}
+.hb2{width:500px;height:500px;background:rgba(124,58,237,.05);bottom:-100px;left:0;}
+.hero-inner{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;max-width:1200px;margin:0 auto;width:100%;position:relative;z-index:1;}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;padding:.4rem 1rem;background:#eef2ff;border:1px solid #c7d2fe;border-radius:999px;font-size:.72rem;font-weight:700;color:var(--accent);margin-bottom:1.5rem;letter-spacing:.05em;}
+.dot-live{width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 6px #22c55e;animation:livepulse 1.2s infinite;}
+@keyframes livepulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
+h1{font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(2.2rem,4.5vw,3.8rem);font-weight:800;line-height:1.12;color:var(--dark);margin-bottom:1.2rem;}
 h1 em{font-style:normal;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
-.hero-sub{font-size:1.05rem;color:var(--muted);line-height:1.8;margin-bottom:2rem;max-width:520px;}
-.hero-btns{display:flex;gap:.8rem;flex-wrap:wrap;}
-.btn-primary{padding:.9rem 2rem;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;border-radius:10px;font-size:.9rem;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;transition:all .25s;}
-.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(79,70,229,.3);}
+.hero-sub{font-size:1rem;color:var(--muted);line-height:1.85;margin-bottom:2rem;max-width:500px;}
+.hero-btns{display:flex;gap:.8rem;flex-wrap:wrap;margin-bottom:2.5rem;}
+.btn-primary{padding:.9rem 2rem;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;border-radius:10px;font-size:.9rem;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;transition:all .25s;box-shadow:0 4px 16px rgba(79,70,229,.25);}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(79,70,229,.35);}
 .btn-sec{padding:.9rem 2rem;background:#fff;color:var(--accent);border:1.5px solid #c7d2fe;border-radius:10px;font-size:.9rem;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s;}
 .btn-sec:hover{background:#eef2ff;}
-.hero-stats{display:flex;gap:2rem;margin-top:2.5rem;flex-wrap:wrap;}
-.hstat{display:flex;flex-direction:column;}
-.hstat-n{font-family:'Plus Jakarta Sans',sans-serif;font-size:1.6rem;font-weight:800;color:var(--dark);}
-.hstat-l{font-size:.75rem;color:var(--muted);font-weight:500;}
+.hero-trust{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;}
+.trust-avatars{display:flex;}
+.tav{width:28px;height:28px;border-radius:50%;border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-size:.62rem;font-weight:700;color:#fff;margin-left:-8px;}
+.tav:first-child{margin-left:0;}
+.trust-text{font-size:.78rem;color:var(--muted);}
+.trust-text strong{color:var(--dark);}
+.hero-stats-row{display:flex;gap:2.5rem;margin-top:2rem;flex-wrap:wrap;}
+.hst{display:flex;flex-direction:column;}
+.hst-n{font-family:'Plus Jakarta Sans',sans-serif;font-size:1.8rem;font-weight:800;color:var(--dark);}
+.hst-l{font-size:.72rem;color:var(--muted);font-weight:500;}
+.hero-card-wrap{position:relative;}
+.hero-float1{position:absolute;top:-20px;right:-20px;background:#fff;border:1px solid var(--border);border-radius:14px;padding:.9rem 1.1rem;box-shadow:0 12px 32px rgba(0,0,0,.1);display:flex;align-items:center;gap:.6rem;z-index:2;animation:float1 4s ease-in-out infinite;}
+@keyframes float1{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.hero-float2{position:absolute;bottom:20px;left:-24px;background:#fff;border:1px solid var(--border);border-radius:14px;padding:.9rem 1.1rem;box-shadow:0 12px 32px rgba(0,0,0,.1);z-index:2;animation:float2 5s ease-in-out infinite;}
+@keyframes float2{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.hf-icon{font-size:1.3rem;}
+.hf-text .hf-t{font-size:.75rem;font-weight:700;color:var(--dark);}
+.hf-text .hf-s{font-size:.65rem;color:var(--muted);}
+.live-card{background:#fff;border:1px solid var(--border);border-radius:20px;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,.1);}
+.lc-top{background:linear-gradient(135deg,#0f172a,#1e293b);padding:1.5rem;}
+.lc-topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;}
+.lc-title-w{color:#fff;font-weight:700;font-size:.9rem;}
+.live-pill{display:flex;align-items:center;gap:.3rem;padding:.28rem .65rem;background:rgba(220,38,38,.9);border-radius:6px;font-size:.65rem;font-weight:700;color:#fff;}
+.lc-video-area{background:rgba(255,255,255,.04);border-radius:12px;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;position:relative;border:1px solid rgba(255,255,255,.08);}
+.play-ring{width:60px;height:60px;border-radius:50%;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .2s;backdrop-filter:blur(8px);}
+.play-ring:hover{transform:scale(1.1);background:rgba(255,255,255,.2);}
+.play-ring::after{content:'▶';color:#fff;font-size:1.1rem;padding-left:4px;}
+.lc-bottom{padding:1.2rem;}
+.lc-week-info{display:flex;justify-content:space-between;align-items:center;margin-bottom:.9rem;}
+.lc-week-name{font-size:.88rem;font-weight:700;color:var(--dark);}
+.lc-join-btn{padding:.45rem 1rem;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;border-radius:8px;font-size:.75rem;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;animation:btnpulse 2s infinite;}
+@keyframes btnpulse{0%,100%{box-shadow:0 0 0 rgba(79,70,229,0)}50%{box-shadow:0 0 14px rgba(79,70,229,.5)}}
+.lc-progress{margin-bottom:.9rem;}
+.lc-prog-label{display:flex;justify-content:space-between;font-size:.7rem;color:var(--muted);margin-bottom:.4rem;}
+.prog-bar{height:5px;background:var(--soft);border-radius:99px;overflow:hidden;}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:99px;}
+.week-dots{display:flex;gap:.35rem;flex-wrap:wrap;}
+.wd{width:22px;height:22px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:.6rem;font-weight:700;}
+.wd.done{background:#dcfce7;color:#15803d;}
+.wd.live{background:#fef2f2;color:#dc2626;animation:livepulse 1.5s infinite;}
+.wd.next{background:#eef2ff;color:var(--accent);}
+.wd.lock{background:var(--soft);color:var(--muted);}
 
-/* HERO CARD */
-.hero-visual{position:relative;}
-.live-card{background:#fff;border:1px solid var(--border);border-radius:20px;padding:1.5rem;box-shadow:0 24px 64px rgba(0,0,0,.08);}
-.lc-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.2rem;}
-.lc-title{font-weight:700;font-size:.95rem;color:var(--dark);}
-.live-pill{display:flex;align-items:center;gap:.35rem;padding:.3rem .7rem;background:#fef2f2;border-radius:999px;font-size:.7rem;font-weight:700;color:#dc2626;}
-.live-pill span{width:6px;height:6px;border-radius:50%;background:#dc2626;animation:blink 1s infinite;}
-.lc-video{background:linear-gradient(135deg,#0f172a,#1e293b);border-radius:12px;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;margin-bottom:1rem;position:relative;overflow:hidden;}
-.lc-video-inner{text-align:center;color:#fff;}
-.play-btn{width:52px;height:52px;background:rgba(255,255,255,.15);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto .8rem;font-size:1.3rem;backdrop-filter:blur(8px);cursor:pointer;transition:transform .2s;}
-.play-btn:hover{transform:scale(1.1);}
-.lc-video p{font-size:.8rem;opacity:.6;}
-.lc-video-badge{position:absolute;top:.7rem;left:.7rem;background:rgba(220,38,38,.9);color:#fff;font-size:.65rem;font-weight:700;padding:.2rem .5rem;border-radius:5px;}
-.attendees{display:flex;align-items:center;gap:.5rem;font-size:.75rem;color:var(--muted);}
-.att-avatars{display:flex;}
-.att-av{width:24px;height:24px;border-radius:50%;border:2px solid #fff;margin-left:-6px;font-size:.6rem;font-weight:700;display:flex;align-items:center;justify-content:center;color:#fff;}
-.att-av:first-child{margin-left:0;}
-.week-pills{display:flex;gap:.4rem;margin-top:1rem;flex-wrap:wrap;}
-.wpill{padding:.25rem .7rem;border-radius:6px;font-size:.7rem;font-weight:600;}
-.wpill.done{background:#dcfce7;color:#15803d;}
-.wpill.active{background:#eef2ff;color:var(--accent);border:1px solid #c7d2fe;}
-.wpill.upcoming{background:var(--soft);color:var(--muted);}
+/* TICKER */
+.ticker-wrap{background:var(--accent);overflow:hidden;padding:.55rem 0;}
+.ticker{display:flex;gap:3rem;animation:ticker 20s linear infinite;white-space:nowrap;}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ticker-item{font-size:.75rem;font-weight:600;color:rgba(255,255,255,.85);display:flex;align-items:center;gap:.5rem;}
+.ticker-dot{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.5);}
 
-/* SECTIONS */
+/* SECTION BASE */
 section{padding:6rem 5%;}
 .sec-wrap{max-width:1200px;margin:0 auto;}
-.sec-label{font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:.6rem;}
-.sec-title{font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;color:var(--dark);margin-bottom:.8rem;}
-.sec-sub{color:var(--muted);font-size:.95rem;line-height:1.8;max-width:580px;}
+.sec-label{font-size:.7rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:.6rem;}
+.sec-title{font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(1.6rem,3vw,2.3rem);font-weight:800;color:var(--dark);margin-bottom:.8rem;}
+.sec-sub{color:var(--muted);font-size:.95rem;line-height:1.85;max-width:580px;}
+.sec-center{text-align:center;}
+.sec-center .sec-sub{margin:0 auto;}
+
+/* HOW IT WORKS */
+#howit{background:#fff;}
+.steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:3rem;position:relative;}
+.steps-grid::before{content:'';position:absolute;top:28px;left:12%;right:12%;height:1px;background:linear-gradient(90deg,transparent,#c7d2fe,#c7d2fe,transparent);z-index:0;}
+.step-card{text-align:center;position:relative;z-index:1;}
+.step-num{width:56px;height:56px;border-radius:50%;background:#eef2ff;border:3px solid #c7d2fe;display:flex;align-items:center;justify-content:center;margin:0 auto 1.2rem;font-family:'Plus Jakarta Sans',sans-serif;font-size:1.1rem;font-weight:800;color:var(--accent);}
+.step-icon{font-size:1.6rem;margin-bottom:.8rem;}
+.step-title{font-size:.9rem;font-weight:700;color:var(--dark);margin-bottom:.4rem;}
+.step-desc{font-size:.8rem;color:var(--muted);line-height:1.7;}
 
 /* FEATURES */
-#features{background:#fff;}
-.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.5rem;}
-.feat-card{padding:1.8rem;border:1px solid var(--border);border-radius:16px;background:var(--bg);transition:all .25s;position:relative;overflow:hidden;}
-.feat-card::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2));opacity:0;transition:opacity .3s;}
-.feat-card:hover{border-color:#c7d2fe;transform:translateY(-3px);box-shadow:0 12px 32px rgba(79,70,229,.08);}
-.feat-card:hover::after{opacity:1;}
-.feat-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin-bottom:1.2rem;}
-.feat-card h3{font-size:.95rem;font-weight:700;color:var(--dark);margin-bottom:.5rem;}
-.feat-card p{font-size:.82rem;color:var(--muted);line-height:1.7;}
+#features{background:var(--soft);}
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:2.5rem;}
+.feat-card{padding:1.8rem;border:1px solid var(--border);border-radius:16px;background:#fff;transition:all .25s;position:relative;overflow:hidden;}
+.feat-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(79,70,229,.03),rgba(124,58,237,.03));opacity:0;transition:opacity .3s;}
+.feat-top-bar{height:3px;position:absolute;top:0;left:0;right:0;opacity:0;transition:opacity .3s;}
+.feat-card:hover{border-color:#c7d2fe;transform:translateY(-4px);box-shadow:0 16px 40px rgba(79,70,229,.1);}
+.feat-card:hover::before,.feat-card:hover .feat-top-bar{opacity:1;}
+.feat-icon{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:1.2rem;}
+.feat-card h3{font-size:.93rem;font-weight:700;color:var(--dark);margin-bottom:.5rem;}
+.feat-card p{font-size:.81rem;color:var(--muted);line-height:1.75;}
+.feat-tag{display:inline-block;margin-top:.8rem;padding:.2rem .6rem;border-radius:6px;font-size:.65rem;font-weight:700;background:#eef2ff;color:var(--accent);}
 
-/* DASHBOARD DEMO */
-#dashboard{background:var(--soft);}
-.dash-wrap{display:grid;grid-template-columns:240px 1fr;gap:1.5rem;margin-top:2.5rem;background:#fff;border:1px solid var(--border);border-radius:20px;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,.06);}
-.dash-sidebar{background:var(--dark);padding:1.5rem;display:flex;flex-direction:column;gap:.3rem;}
-.dash-logo{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;color:#fff;font-size:1rem;margin-bottom:1.5rem;display:flex;align-items:center;gap:.4rem;}
-.dash-logo-icon{width:24px;height:24px;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:.65rem;}
-.dash-menu-item{display:flex;align-items:center;gap:.7rem;padding:.65rem .9rem;border-radius:8px;font-size:.82rem;color:rgba(255,255,255,.5);cursor:pointer;transition:all .2s;}
-.dash-menu-item:hover,.dash-menu-item.active{background:rgba(255,255,255,.08);color:#fff;}
-.dash-menu-item.active{background:rgba(79,70,229,.3);color:#a5b4fc;}
-.dash-mi-icon{font-size:1rem;width:18px;text-align:center;}
-.dash-user{margin-top:auto;padding:.8rem;background:rgba(255,255,255,.05);border-radius:10px;display:flex;align-items:center;gap:.6rem;}
-.dash-av{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#6366f1,#8b5cf6);display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;color:#fff;}
-.dash-user-info .name{font-size:.78rem;font-weight:600;color:#fff;}
-.dash-user-info .role{font-size:.65rem;color:rgba(255,255,255,.4);}
-.dash-content{padding:1.5rem;overflow:auto;}
-.dash-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;}
-.dash-header h2{font-family:'Plus Jakarta Sans',sans-serif;font-size:1.1rem;font-weight:700;color:var(--dark);}
-.dash-search{display:flex;align-items:center;gap:.5rem;background:var(--soft);border:1px solid var(--border);border-radius:8px;padding:.45rem .8rem;}
-.dash-search input{background:none;border:none;outline:none;font-size:.8rem;color:var(--text);font-family:'Inter',sans-serif;width:150px;}
-.metrics-row{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin-bottom:1.5rem;}
-.metric-card{background:var(--soft);border-radius:12px;padding:1rem;}
-.metric-n{font-family:'Plus Jakarta Sans',sans-serif;font-size:1.4rem;font-weight:800;color:var(--dark);}
-.metric-l{font-size:.7rem;color:var(--muted);font-weight:500;margin-top:.15rem;}
-.metric-chg{font-size:.68rem;font-weight:600;margin-top:.3rem;}
-.metric-chg.up{color:var(--green);}
-.schedule-title{font-size:.82rem;font-weight:700;color:var(--dark);margin-bottom:.8rem;}
-.week-item{display:flex;align-items:center;gap:.8rem;padding:.7rem;border-radius:10px;margin-bottom:.4rem;cursor:pointer;transition:background .2s;}
-.week-item:hover{background:var(--soft);}
-.week-item.active-week{background:#eef2ff;border:1px solid #c7d2fe;}
-.wk-num{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;flex-shrink:0;}
-.wk-num.done{background:#dcfce7;color:#15803d;}
-.wk-num.live{background:#fef2f2;color:#dc2626;}
-.wk-num.next{background:#eef2ff;color:var(--accent);}
-.wk-num.locked{background:var(--soft);color:var(--muted);}
-.wk-info .wk-name{font-size:.82rem;font-weight:600;color:var(--dark);}
-.wk-info .wk-meta{font-size:.7rem;color:var(--muted);}
-.join-btn{margin-left:auto;padding:.35rem .8rem;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;border-radius:6px;font-size:.7rem;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;animation:glow 2s infinite;}
-@keyframes glow{0%,100%{box-shadow:0 0 0 rgba(79,70,229,0)}50%{box-shadow:0 0 12px rgba(79,70,229,.4)}}
-.lock-icon{margin-left:auto;color:var(--muted);font-size:.85rem;}
+/* DASHBOARD PANEL */
+#panel{background:var(--dark);padding:6rem 0;}
+.panel-header{padding:0 5% 2.5rem;max-width:1200px;margin:0 auto;}
+.panel-header .sec-label{color:rgba(255,255,255,.4);}
+.panel-header .sec-title{color:#fff;}
+.panel-header .sec-sub{color:rgba(255,255,255,.45);}
+.panel-shell{max-width:1200px;margin:0 auto;padding:0 5%;}
+.panel-tabs{display:flex;gap:.4rem;margin-bottom:1.5rem;flex-wrap:wrap;}
+.ptab{padding:.5rem 1.1rem;border-radius:8px;font-size:.8rem;font-weight:600;cursor:pointer;border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.45);background:none;font-family:'Inter',sans-serif;transition:all .2s;}
+.ptab.active{background:rgba(79,70,229,.3);color:#a5b4fc;border-color:rgba(99,102,241,.5);}
+.ptab:hover{color:rgba(255,255,255,.8);}
+.panel-body{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:20px;overflow:hidden;}
+.panel-layout{display:grid;grid-template-columns:220px 1fr;}
+.panel-sidebar{background:rgba(0,0,0,.2);border-right:1px solid rgba(255,255,255,.06);padding:1.5rem 1rem;}
+.ps-logo{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;color:#fff;font-size:.95rem;margin-bottom:1.5rem;display:flex;align-items:center;gap:.4rem;padding:0 .5rem;}
+.ps-logo-ic{width:22px;height:22px;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:.6rem;}
+.ps-section{font-size:.62rem;font-weight:700;letter-spacing:.15em;color:rgba(255,255,255,.25);text-transform:uppercase;padding:.5rem .8rem;margin-top:.5rem;}
+.ps-item{display:flex;align-items:center;gap:.65rem;padding:.6rem .8rem;border-radius:8px;font-size:.8rem;color:rgba(255,255,255,.45);cursor:pointer;transition:all .2s;margin-bottom:.1rem;}
+.ps-item:hover,.ps-item.act{background:rgba(255,255,255,.06);color:#fff;}
+.ps-item.act{background:rgba(79,70,229,.25);color:#a5b4fc;}
+.ps-ic{font-size:.95rem;width:16px;text-align:center;}
+.ps-badge{margin-left:auto;background:#dc2626;color:#fff;border-radius:999px;font-size:.6rem;font-weight:700;padding:.1rem .45rem;}
+.ps-user{margin-top:auto;padding:.8rem;background:rgba(255,255,255,.04);border-radius:10px;display:flex;align-items:center;gap:.6rem;margin-top:1.5rem;}
+.ps-av{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#6366f1,#8b5cf6);display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;color:#fff;flex-shrink:0;}
+.ps-uname{font-size:.77rem;font-weight:600;color:#fff;}
+.ps-urole{font-size:.62rem;color:rgba(255,255,255,.35);}
+.panel-main{padding:1.5rem;}
+.pm-topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;}
+.pm-greeting{font-family:'Plus Jakarta Sans',sans-serif;font-size:1rem;font-weight:700;color:#fff;}
+.pm-actions{display:flex;gap:.5rem;}
+.pm-search{display:flex;align-items:center;gap:.4rem;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:.4rem .7rem;}
+.pm-search input{background:none;border:none;outline:none;color:#fff;font-size:.78rem;font-family:'Inter',sans-serif;width:120px;}
+.pm-search input::placeholder{color:rgba(255,255,255,.25);}
+.pm-notif-btn{width:32px;height:32px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:.85rem;position:relative;}
+.pm-notif-dot{position:absolute;top:4px;right:4px;width:6px;height:6px;border-radius:50%;background:#dc2626;}
+.metrics-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin-bottom:1.5rem;}
+.met{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:1rem;}
+.met-n{font-family:'Plus Jakarta Sans',sans-serif;font-size:1.5rem;font-weight:800;color:#fff;}
+.met-l{font-size:.68rem;color:rgba(255,255,255,.35);font-weight:500;margin-top:.15rem;}
+.met-chg{font-size:.65rem;font-weight:600;margin-top:.4rem;display:flex;align-items:center;gap:.3rem;}
+.met-chg.up{color:#22c55e;}.met-chg.warn{color:#f59e0b;}
+.panel-2col{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;}
+.pcol{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:1.2rem;}
+.pcol-title{font-size:.78rem;font-weight:700;color:rgba(255,255,255,.6);margin-bottom:1rem;}
+.week-row{display:flex;align-items:center;gap:.8rem;padding:.65rem 0;border-bottom:1px solid rgba(255,255,255,.05);}
+.week-row:last-child{border-bottom:none;}
+.wkn{width:26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:.67rem;font-weight:700;flex-shrink:0;}
+.wkn.done{background:#14532d;color:#4ade80;}
+.wkn.live{background:#7f1d1d;color:#fca5a5;animation:livepulse 1.5s infinite;}
+.wkn.next{background:#1e1b4b;color:#818cf8;}
+.wkn.lk{background:rgba(255,255,255,.05);color:rgba(255,255,255,.2);}
+.wk-inf .wk-nm{font-size:.8rem;font-weight:600;color:#fff;}
+.wk-inf .wk-dt{font-size:.65rem;color:rgba(255,255,255,.3);}
+.wk-act{margin-left:auto;}
+.join-sm{padding:.3rem .7rem;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;border-radius:6px;font-size:.65rem;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;animation:btnpulse 2s infinite;}
+.done-sm{font-size:.65rem;color:#4ade80;font-weight:600;}
+.lock-sm{font-size:.75rem;color:rgba(255,255,255,.2);}
+.chart-bars{display:flex;align-items:flex-end;gap:.4rem;height:80px;margin-top:.5rem;}
+.cbar{flex:1;border-radius:5px 5px 0 0;background:rgba(99,102,241,.4);transition:background .2s;cursor:pointer;}
+.cbar:hover{background:rgba(99,102,241,.8);}
+.cbar.active{background:linear-gradient(180deg,#6366f1,#4f46e5);}
+.chart-labels{display:flex;gap:.4rem;margin-top:.4rem;}
+.clb{flex:1;text-align:center;font-size:.58rem;color:rgba(255,255,255,.25);}
+.att-list{display:flex;flex-direction:column;gap:.5rem;}
+.att-row{display:flex;align-items:center;gap:.7rem;padding:.5rem 0;border-bottom:1px solid rgba(255,255,255,.04);}
+.att-row:last-child{border:none;}
+.att-av2{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.6rem;font-weight:700;color:#fff;flex-shrink:0;}
+.att-nm{font-size:.78rem;font-weight:600;color:rgba(255,255,255,.7);}
+.att-rate{margin-left:auto;font-size:.7rem;font-weight:700;}
+.att-rate.high{color:#4ade80;}.att-rate.med{color:#fbbf24;}.att-rate.low{color:#f87171;}
+.ann-item{padding:.6rem 0;border-bottom:1px solid rgba(255,255,255,.05);}
+.ann-item:last-child{border:none;}
+.ann-title{font-size:.78rem;font-weight:600;color:#fff;margin-bottom:.2rem;}
+.ann-time{font-size:.65rem;color:rgba(255,255,255,.3);}
+.ann-badge{display:inline-block;padding:.15rem .45rem;border-radius:4px;font-size:.6rem;font-weight:700;margin-left:.4rem;}
+.ann-badge.yeni{background:rgba(239,68,68,.2);color:#f87171;}
 
-/* APPLY FORM */
+/* ADMIN */
+.admin-wrap{background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:1.5rem;}
+.admin-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;}
+.admin-title{font-size:.85rem;font-weight:700;color:#fff;}
+.admin-btn{padding:.4rem .9rem;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;border-radius:7px;font-size:.75rem;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;}
+.table-head{display:grid;grid-template-columns:1fr 80px 80px 80px 70px;gap:.5rem;padding:.5rem 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:.65rem;font-weight:700;color:rgba(255,255,255,.3);letter-spacing:.1em;text-transform:uppercase;}
+.table-row{display:grid;grid-template-columns:1fr 80px 80px 80px 70px;gap:.5rem;padding:.65rem 0;border-bottom:1px solid rgba(255,255,255,.04);align-items:center;}
+.table-row:last-child{border:none;}
+.tr-user{display:flex;align-items:center;gap:.6rem;}
+.tr-av{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.58rem;font-weight:700;color:#fff;}
+.tr-nm{font-size:.78rem;font-weight:600;color:rgba(255,255,255,.75);}
+.tr-val{font-size:.78rem;color:rgba(255,255,255,.5);}
+.status-pill{padding:.2rem .55rem;border-radius:5px;font-size:.65rem;font-weight:700;}
+.sp-active{background:rgba(34,197,94,.15);color:#4ade80;}
+.sp-pending{background:rgba(245,158,11,.15);color:#fbbf24;}
+.sp-passive{background:rgba(255,255,255,.06);color:rgba(255,255,255,.3);}
+
+/* APPLY */
 #apply{background:#fff;}
-.apply-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;margin-top:2.5rem;}
-.apply-info .info-item{display:flex;gap:1rem;align-items:flex-start;margin-bottom:1.5rem;}
-.info-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;}
-.info-item h4{font-size:.88rem;font-weight:700;color:var(--dark);margin-bottom:.25rem;}
-.info-item p{font-size:.8rem;color:var(--muted);line-height:1.6;}
-.apply-form{background:var(--soft);border:1px solid var(--border);border-radius:20px;padding:2rem;}
-.apply-form h3{font-family:'Plus Jakarta Sans',sans-serif;font-size:1.1rem;font-weight:700;color:var(--dark);margin-bottom:1.5rem;}
+.apply-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:4rem;align-items:start;margin-top:3rem;}
+.apply-left .prog-item{display:flex;gap:1rem;margin-bottom:1.8rem;align-items:flex-start;}
+.prog-item-num{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:800;flex-shrink:0;}
+.prog-item h4{font-size:.88rem;font-weight:700;color:var(--dark);margin-bottom:.3rem;}
+.prog-item p{font-size:.8rem;color:var(--muted);line-height:1.65;}
+.cohort-box{background:#eef2ff;border:1px solid #c7d2fe;border-radius:14px;padding:1.2rem;margin-top:1.5rem;}
+.cohort-box h4{font-size:.82rem;font-weight:700;color:var(--accent);margin-bottom:.8rem;}
+.cohort-info{display:flex;gap:1.5rem;flex-wrap:wrap;}
+.ci{display:flex;flex-direction:column;}
+.ci-n{font-size:1.2rem;font-weight:800;color:var(--dark);}
+.ci-l{font-size:.7rem;color:var(--muted);}
+.apply-form-box{background:var(--soft);border:1px solid var(--border);border-radius:20px;padding:2rem;}
+.aform-title{font-family:'Plus Jakarta Sans',sans-serif;font-size:1.1rem;font-weight:800;color:var(--dark);margin-bottom:1.5rem;}
 .form-group{margin-bottom:1rem;}
-.form-group label{display:block;font-size:.75rem;font-weight:600;color:var(--text);margin-bottom:.4rem;letter-spacing:.03em;}
-.form-group input,.form-group select,.form-group textarea{width:100%;background:#fff;border:1.5px solid var(--border);border-radius:10px;padding:.8rem 1rem;color:var(--text);font-family:'Inter',sans-serif;font-size:.88rem;outline:none;transition:border .2s;}
+.form-group label{display:block;font-size:.73rem;font-weight:600;color:var(--text);margin-bottom:.35rem;}
+.form-group input,.form-group select,.form-group textarea{width:100%;background:#fff;border:1.5px solid var(--border);border-radius:9px;padding:.8rem 1rem;color:var(--text);font-family:'Inter',sans-serif;font-size:.87rem;outline:none;transition:border .2s;}
 .form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--accent);}
-.form-group textarea{height:90px;resize:vertical;}
-.form-row-2{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;}
-.apply-btn{width:100%;padding:.95rem;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;border-radius:10px;font-size:.9rem;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;transition:all .25s;margin-top:.5rem;}
-.apply-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(79,70,229,.3);}
-.form-note{font-size:.72rem;color:var(--muted);text-align:center;margin-top:.8rem;}
+.form-group textarea{height:80px;resize:vertical;}
+.form-2col{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;}
+.apply-submit{width:100%;padding:.95rem;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;border-radius:10px;font-size:.9rem;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;transition:all .25s;margin-top:.5rem;}
+.apply-submit:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(79,70,229,.3);}
+.form-note{font-size:.7rem;color:var(--muted);text-align:center;margin-top:.8rem;}
+.form-checklist{margin:1rem 0;}
+.form-checklist label{display:flex;align-items:center;gap:.5rem;font-size:.8rem;color:var(--muted);margin-bottom:.5rem;cursor:pointer;}
+.form-checklist input[type=checkbox]{accent-color:var(--accent);}
 
-/* TECH */
-#tech{background:var(--soft);}
-.tech-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2rem;}
-.tech-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:1.2rem;text-align:center;transition:all .2s;}
-.tech-card:hover{border-color:#c7d2fe;transform:translateY(-2px);}
-.tech-logo{font-size:2rem;margin-bottom:.5rem;}
-.tech-name{font-size:.82rem;font-weight:700;color:var(--dark);}
-.tech-desc{font-size:.7rem;color:var(--muted);margin-top:.2rem;}
+/* PRICING */
+#pricing{background:var(--soft);}
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.5rem;}
+.price-card{background:#fff;border:1px solid var(--border);border-radius:20px;padding:2rem;position:relative;transition:all .25s;}
+.price-card.popular{border-color:#c7d2fe;box-shadow:0 12px 40px rgba(79,70,229,.12);}
+.popular-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-size:.65rem;font-weight:800;padding:.3rem .9rem;border-radius:999px;letter-spacing:.08em;white-space:nowrap;}
+.price-plan{font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:.6rem;}
+.price-n{font-family:'Plus Jakarta Sans',sans-serif;font-size:2.4rem;font-weight:800;color:var(--dark);margin-bottom:.3rem;}
+.price-n span{font-size:.9rem;font-weight:500;color:var(--muted);}
+.price-desc{font-size:.82rem;color:var(--muted);margin-bottom:1.5rem;line-height:1.6;}
+.price-divider{height:1px;background:var(--border);margin-bottom:1.2rem;}
+.price-feat{display:flex;align-items:flex-start;gap:.6rem;font-size:.82rem;color:var(--text);margin-bottom:.7rem;}
+.price-feat::before{content:'✓';color:var(--green);font-weight:700;flex-shrink:0;margin-top:.05rem;}
+.price-feat.no{color:var(--muted);}
+.price-feat.no::before{content:'×';color:var(--muted);}
+.price-btn{width:100%;margin-top:1.5rem;padding:.85rem;border-radius:10px;font-size:.88rem;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s;}
+.price-btn.fill{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;}
+.price-btn.fill:hover{opacity:.9;transform:translateY(-2px);}
+.price-btn.out{background:none;border:1.5px solid var(--border);color:var(--text);}
+.price-btn.out:hover{border-color:var(--accent);color:var(--accent);}
 
 /* TESTIMONIALS */
 #reviews{background:#fff;}
 .rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.5rem;}
-.rev-card{background:var(--soft);border:1px solid var(--border);border-radius:16px;padding:1.5rem;}
-.rev-stars{color:#f59e0b;font-size:.85rem;margin-bottom:.8rem;}
-.rev-text{font-size:.85rem;color:var(--text);line-height:1.8;font-style:italic;margin-bottom:1rem;}
-.rev-user{display:flex;align-items:center;gap:.7rem;}
-.rev-av{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:700;color:#fff;}
+.rev-card{background:var(--soft);border:1px solid var(--border);border-radius:18px;padding:1.5rem;transition:all .2s;}
+.rev-card:hover{border-color:#c7d2fe;transform:translateY(-3px);}
+.rev-stars{color:#f59e0b;font-size:.82rem;letter-spacing:.1em;margin-bottom:.8rem;}
+.rev-text{font-size:.85rem;color:var(--text);line-height:1.82;font-style:italic;margin-bottom:1rem;}
+.rev-bottom{display:flex;align-items:center;gap:.7rem;}
+.rev-av{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;color:#fff;flex-shrink:0;}
 .rev-name{font-size:.82rem;font-weight:700;color:var(--dark);}
 .rev-role{font-size:.7rem;color:var(--muted);}
+.rev-cohort{margin-left:auto;font-size:.65rem;font-weight:700;padding:.2rem .55rem;border-radius:6px;background:#eef2ff;color:var(--accent);}
+
+/* FAQ */
+#faq{background:var(--soft);}
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2.5rem;}
+.faq-item{background:#fff;border:1px solid var(--border);border-radius:14px;overflow:hidden;}
+.faq-q{padding:1.2rem 1.4rem;font-size:.88rem;font-weight:600;color:var(--dark);cursor:pointer;display:flex;justify-content:space-between;align-items:center;transition:background .2s;}
+.faq-q:hover{background:var(--soft);}
+.faq-chevron{color:var(--muted);transition:transform .3s;font-size:.8rem;}
+.faq-a{padding:0 1.4rem;max-height:0;overflow:hidden;transition:all .3s;font-size:.82rem;color:var(--muted);line-height:1.75;}
+.faq-item.open .faq-a{padding:0 1.4rem 1.2rem;max-height:200px;}
+.faq-item.open .faq-chevron{transform:rotate(180deg);}
 
 /* CTA */
-#cta-sec{background:linear-gradient(135deg,var(--accent),var(--accent2));padding:6rem 5%;text-align:center;}
-#cta-sec .sec-label{color:rgba(255,255,255,.6);}
-#cta-sec .sec-title{color:#fff;}
-#cta-sec .sec-sub{color:rgba(255,255,255,.7);margin:1rem auto 2rem;}
-.btn-white{padding:.9rem 2.2rem;background:#fff;color:var(--accent);border:none;border-radius:10px;font-size:.9rem;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s;margin:.4rem;}
-.btn-white:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.15);}
-.btn-white-out{padding:.9rem 2.2rem;background:none;color:#fff;border:2px solid rgba(255,255,255,.4);border-radius:10px;font-size:.9rem;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s;margin:.4rem;}
-.btn-white-out:hover{background:rgba(255,255,255,.1);}
+#cta-final{padding:7rem 5%;background:linear-gradient(135deg,var(--dark) 0%,#1e1b4b 100%);text-align:center;position:relative;overflow:hidden;}
+.cta-bg-glow{position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(99,102,241,.15),transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;}
+.cta-inner{max-width:640px;margin:0 auto;position:relative;z-index:1;}
+.cta-inner .sec-label{color:rgba(255,255,255,.4);}
+.cta-inner .sec-title{color:#fff;font-size:clamp(1.8rem,3.5vw,2.8rem);}
+.cta-inner p{color:rgba(255,255,255,.5);font-size:.95rem;line-height:1.85;margin:1rem 0 2.5rem;}
+.cta-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+.btn-white{padding:.9rem 2.2rem;background:#fff;color:var(--accent);border:none;border-radius:10px;font-size:.9rem;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s;}
+.btn-white:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(255,255,255,.2);}
+.btn-ghost-w{padding:.9rem 2.2rem;background:none;color:#fff;border:1.5px solid rgba(255,255,255,.25);border-radius:10px;font-size:.9rem;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s;}
+.btn-ghost-w:hover{background:rgba(255,255,255,.08);}
+.cta-guarantee{margin-top:2rem;font-size:.78rem;color:rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;gap:.5rem;}
 
 /* FOOTER */
-footer{background:var(--dark);padding:3rem 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:gap;gap:1rem;}
-.footer-logo{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;color:#fff;font-size:1rem;display:flex;align-items:center;gap:.4rem;}
-footer p{font-size:.78rem;color:rgba(255,255,255,.3);}
+footer{background:var(--dark);padding:3.5rem 5% 2.5rem;}
+.footer-top{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:3rem;margin-bottom:2.5rem;}
+.footer-brand .logo{margin-bottom:.8rem;}
+.footer-brand p{font-size:.8rem;color:rgba(255,255,255,.35);line-height:1.7;max-width:250px;}
+.footer-col h4{font-size:.75rem;font-weight:700;color:rgba(255,255,255,.5);letter-spacing:.1em;text-transform:uppercase;margin-bottom:1rem;}
+.footer-col a{display:block;font-size:.8rem;color:rgba(255,255,255,.35);text-decoration:none;margin-bottom:.55rem;transition:color .2s;}
+.footer-col a:hover{color:#fff;}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.07);padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
+.footer-bottom p{font-size:.75rem;color:rgba(255,255,255,.25);}
 .footer-links{display:flex;gap:1.5rem;}
-.footer-links a{font-size:.78rem;color:rgba(255,255,255,.4);text-decoration:none;transition:color .2s;}
+.footer-links a{font-size:.75rem;color:rgba(255,255,255,.25);text-decoration:none;transition:color .2s;}
 .footer-links a:hover{color:#fff;}
 
-/* NOTIFICATION */
-.notif{position:fixed;bottom:2rem;right:2rem;background:#fff;border:1px solid var(--border);border-radius:14px;padding:1rem 1.2rem;box-shadow:0 12px 32px rgba(0,0,0,.12);display:none;align-items:flex-start;gap:.8rem;z-index:200;max-width:300px;animation:slideIn .3s ease;}
-@keyframes slideIn{from{transform:translateX(120%);opacity:0}to{transform:translateX(0);opacity:1}}
-.notif.show{display:flex;}
-.notif-icon{font-size:1.2rem;flex-shrink:0;}
-.notif-text .title{font-size:.82rem;font-weight:700;color:var(--dark);}
-.notif-text .body{font-size:.75rem;color:var(--muted);margin-top:.15rem;}
-.notif-close{margin-left:auto;background:none;border:none;color:var(--muted);cursor:pointer;font-size:1.1rem;flex-shrink:0;}
+/* NOTIF */
+.notif-popup{position:fixed;bottom:1.5rem;right:1.5rem;background:#fff;border:1px solid var(--border);border-radius:16px;padding:1rem 1.2rem;box-shadow:0 16px 40px rgba(0,0,0,.12);display:none;align-items:flex-start;gap:.8rem;z-index:300;max-width:310px;animation:slideUp .35s cubic-bezier(.34,1.56,.64,1);}
+@keyframes slideUp{from{transform:translateY(40px);opacity:0}to{transform:translateY(0);opacity:1}}
+.notif-popup.show{display:flex;}
+.np-icon{font-size:1.3rem;flex-shrink:0;}
+.np-body .np-title{font-size:.82rem;font-weight:700;color:var(--dark);}
+.np-body .np-msg{font-size:.74rem;color:var(--muted);margin-top:.15rem;line-height:1.5;}
+.np-close{margin-left:auto;background:none;border:none;color:var(--muted);cursor:pointer;font-size:1.1rem;padding:0;flex-shrink:0;}
 
 /* MOBILE */
-@media(max-width:1024px){
+@media(max-width:1100px){
   .hero-inner{grid-template-columns:1fr;gap:3rem;}
   .hero-visual{display:none;}
-  .dash-wrap{grid-template-columns:1fr;}
-  .dash-sidebar{display:none;}
-  .metrics-row{grid-template-columns:repeat(2,1fr);}
+  .footer-top{grid-template-columns:1fr 1fr;}
+  .panel-layout{grid-template-columns:1fr;}
+  .panel-sidebar{display:none;}
+  .metrics-grid{grid-template-columns:repeat(2,1fr);}
+  .panel-2col{grid-template-columns:1fr;}
+  .steps-grid{grid-template-columns:repeat(2,1fr);}
+  .steps-grid::before{display:none;}
 }
 @media(max-width:768px){
-  nav{padding:.8rem 4%;}
+  nav{padding:.75rem 4%;}
   .nav-links,.nav-right{display:none;}
   .ham{display:flex;}
   #hero{padding:5.5rem 4% 4rem;}
   section{padding:4rem 4%;}
+  #panel{padding:4rem 0;}
+  .panel-header{padding:0 4% 2rem;}
+  .panel-shell{padding:0 4%;}
   .feat-grid{grid-template-columns:1fr;}
-  .apply-grid{grid-template-columns:1fr;}
-  .tech-grid{grid-template-columns:repeat(2,1fr);}
+  .apply-grid{grid-template-columns:1fr;gap:2.5rem;}
+  .price-grid{grid-template-columns:1fr;}
   .rev-grid{grid-template-columns:1fr;}
-  .form-row-2{grid-template-columns:1fr;}
+  .faq-grid{grid-template-columns:1fr;}
+  .footer-top{grid-template-columns:1fr 1fr;gap:2rem;}
   .hero-btns{flex-direction:column;}
-  .btn-primary,.btn-sec{text-align:center;}
-  footer{flex-direction:column;text-align:center;}
-  .footer-links{justify-content:center;}
+  .cta-btns{flex-direction:column;align-items:stretch;}
+  .form-2col{grid-template-columns:1fr;}
+  .table-head,.table-row{grid-template-columns:1fr 60px 60px 55px;}.table-head>*:last-child,.table-row>*:last-child{display:none;}
 }
 @media(max-width:480px){
-  .metrics-row{grid-template-columns:1fr 1fr;}
-  .tech-grid{grid-template-columns:1fr 1fr;}
+  .metrics-grid{grid-template-columns:1fr 1fr;}
+  .price-grid{grid-template-columns:1fr;}
+  .footer-top{grid-template-columns:1fr;}
   h1{font-size:2rem;}
+  .cohort-info{gap:1rem;}
 }
 </style>
 </head>
@@ -235,75 +387,154 @@ footer p{font-size:.78rem;color:rgba(255,255,255,.3);}
 <nav>
   <div class="logo"><div class="logo-icon">▶</div>EduLive</div>
   <div class="nav-links">
+    <a href="#howit">Nasıl Çalışır</a>
     <a href="#features">Özellikler</a>
-    <a href="#dashboard">Panel Demo</a>
+    <a href="#panel">Panel Demo</a>
     <a href="#apply">Başvuru</a>
-    <a href="#tech">Teknoloji</a>
+    <a href="#pricing">Fiyatlar</a>
   </div>
   <div class="nav-right">
-    <button class="btn-ghost" onclick="showDash()">Katılımcı Girişi</button>
-    <button class="btn-nav" onclick="document.getElementById('apply').scrollIntoView({behavior:'smooth'})">Başvur</button>
+    <button class="btn-ghost" onclick="showPanel()">Katılımcı Girişi</button>
+    <button class="btn-nav" onclick="scrollTo('apply')">Başvur</button>
   </div>
   <button class="ham" onclick="document.getElementById('mn').classList.toggle('open')">
     <span></span><span></span><span></span>
   </button>
 </nav>
 <div class="mob-nav" id="mn">
-  <a href="#features" onclick="document.getElementById('mn').classList.remove('open')">Özellikler</a>
-  <a href="#dashboard" onclick="document.getElementById('mn').classList.remove('open')">Panel Demo</a>
-  <a href="#apply" onclick="document.getElementById('mn').classList.remove('open')">Başvuru</a>
-  <a href="#tech" onclick="document.getElementById('mn').classList.remove('open')">Teknoloji</a>
-  <button class="btn-nav" onclick="document.getElementById('apply').scrollIntoView({behavior:'smooth'});document.getElementById('mn').classList.remove('open')">Başvur</button>
+  <a href="#howit" onclick="closeMob()">Nasıl Çalışır</a>
+  <a href="#features" onclick="closeMob()">Özellikler</a>
+  <a href="#panel" onclick="closeMob()">Panel Demo</a>
+  <a href="#apply" onclick="closeMob()">Başvuru</a>
+  <a href="#pricing" onclick="closeMob()">Fiyatlar</a>
+  <button class="btn-nav" onclick="scrollTo('apply');closeMob()">Başvur</button>
 </div>
 
 <!-- HERO -->
 <section id="hero">
-  <div class="hero-bg-circle hbc1"></div>
-  <div class="hero-bg-circle hbc2"></div>
+  <div class="hero-blob hb1"></div>
+  <div class="hero-blob hb2"></div>
   <div class="hero-inner">
-    <div class="hero-text">
-      <div class="hero-badge"><span></span>12 Haftalık Canlı Program</div>
+    <div>
+      <div class="hero-badge"><div class="dot-live"></div>3. Kohort Başvuruları Açık</div>
       <h1>Canlı Eğitimi<br><em>Yeniden Tanımla</em></h1>
-      <p class="hero-sub">Katılımcılarınız için özel tasarlanmış, güvenli ve modern online eğitim platformu. Zoom entegrasyonu, akıllı takvim ve gelişmiş yönetim paneli ile eksiksiz bir deneyim.</p>
+      <p class="hero-sub">12 haftalık senkron eğitim programınız için güvenli, modern ve tam özellikli platform. Başvurudan sertifikaya tek çatı altında.</p>
       <div class="hero-btns">
-        <button class="btn-primary" onclick="document.getElementById('dashboard').scrollIntoView({behavior:'smooth'})">Panel Demosunu Gör</button>
-        <button class="btn-sec" onclick="document.getElementById('apply').scrollIntoView({behavior:'smooth'})">Başvuru Formunu İncele</button>
+        <button class="btn-primary" onclick="scrollTo('panel')">Katılımcı Panelini Gör</button>
+        <button class="btn-sec" onclick="scrollTo('apply')">Başvuru Formunu İncele</button>
       </div>
-      <div class="hero-stats">
-        <div class="hstat"><div class="hstat-n">12</div><div class="hstat-l">Haftalık Program</div></div>
-        <div class="hstat"><div class="hstat-n">150+</div><div class="hstat-l">Katılımcı Kapasitesi</div></div>
-        <div class="hstat"><div class="hstat-n">%98</div><div class="hstat-l">Memnuniyet Oranı</div></div>
+      <div class="hero-trust">
+        <div class="trust-avatars">
+          <div class="tav" style="background:#6366f1">AY</div>
+          <div class="tav" style="background:#ec4899">MK</div>
+          <div class="tav" style="background:#10b981">ZD</div>
+          <div class="tav" style="background:#f59e0b">CA</div>
+          <div class="tav" style="background:#06b6d4">SE</div>
+        </div>
+        <div class="trust-text"><strong>127 mezun</strong> — 2 kohort tamamlandı</div>
+      </div>
+      <div class="hero-stats-row">
+        <div class="hst"><div class="hst-n">12</div><div class="hst-l">Haftalık Program</div></div>
+        <div class="hst"><div class="hst-n">%94</div><div class="hst-l">Tamamlama Oranı</div></div>
+        <div class="hst"><div class="hst-n">4.9★</div><div class="hst-l">Ortalama Puan</div></div>
+        <div class="hst"><div class="hst-n">40</div><div class="hst-l">Maks. Kontenjan</div></div>
       </div>
     </div>
     <div class="hero-visual">
+      <div class="hero-float1">
+        <div class="hf-icon">🎓</div>
+        <div class="hf-text"><div class="hf-t">Sertifika Verildi!</div><div class="hf-s">Ayşe Y. — H12 tamamlandı</div></div>
+      </div>
+      <div class="hero-float2">
+        <div style="display:flex;align-items:center;gap:.5rem;">
+          <div class="hf-icon">📊</div>
+          <div class="hf-text"><div class="hf-t">Devam: %92</div><div class="hf-s">Bu haftaki ders</div></div>
+        </div>
+      </div>
       <div class="live-card">
-        <div class="lc-header">
-          <div class="lc-title">Hafta 7 — UX Tasarım İlkeleri</div>
-          <div class="live-pill"><span></span>CANLI</div>
-        </div>
-        <div class="lc-video">
-          <div class="lc-video-badge">LIVE</div>
-          <div class="lc-video-inner">
-            <div class="play-btn">▶</div>
-            <p>Zoom ile bağlan</p>
+        <div class="lc-top">
+          <div class="lc-topbar">
+            <div class="lc-title-w">Hafta 7 — UX Tasarım İlkeleri</div>
+            <div class="live-pill"><span>●</span> CANLI</div>
+          </div>
+          <div class="lc-video-area">
+            <div class="play-ring" onclick="joinLive()"></div>
           </div>
         </div>
-        <div class="attendees">
-          <div class="att-avatars">
-            <div class="att-av" style="background:#6366f1">AY</div>
-            <div class="att-av" style="background:#ec4899">MK</div>
-            <div class="att-av" style="background:#10b981">ZD</div>
-            <div class="att-av" style="background:#f59e0b">CA</div>
+        <div class="lc-bottom">
+          <div class="lc-week-info">
+            <div class="lc-week-name">Pazartesi, 23 Haz — 20:00</div>
+            <button class="lc-join-btn" onclick="joinLive()">▶ Derse Katıl</button>
           </div>
-          <span>+34 katılımcı aktif</span>
+          <div class="lc-progress">
+            <div class="lc-prog-label"><span>Program İlerlemesi</span><span>7/12 Hafta</span></div>
+            <div class="prog-bar"><div class="prog-fill" style="width:58%"></div></div>
+          </div>
+          <div class="week-dots">
+            <span class="wd done">1</span><span class="wd done">2</span><span class="wd done">3</span><span class="wd done">4</span><span class="wd done">5</span><span class="wd done">6</span>
+            <span class="wd live">7</span>
+            <span class="wd next">8</span><span class="wd lock">9</span><span class="wd lock">10</span><span class="wd lock">11</span><span class="wd lock">12</span>
+          </div>
         </div>
-        <div class="week-pills">
-          <span class="wpill done">H1</span><span class="wpill done">H2</span><span class="wpill done">H3</span>
-          <span class="wpill done">H4</span><span class="wpill done">H5</span><span class="wpill done">H6</span>
-          <span class="wpill active">H7</span>
-          <span class="wpill upcoming">H8</span><span class="wpill upcoming">H9</span>
-          <span class="wpill upcoming">H10</span><span class="wpill upcoming">H11</span><span class="wpill upcoming">H12</span>
-        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span class="ticker-item"><span class="ticker-dot"></span>Zoom & Teams Entegrasyonu</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Güvenli Katılımcı Paneli</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>12 Haftalık Ders Takvimi</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Otomatik Devamsızlık Takibi</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>E-posta Bildirimleri</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Dijital Sertifika Sistemi</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Admin Yönetim Paneli</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Materyal Kütüphanesi</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Next.js + NestJS + PostgreSQL</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Zoom & Teams Entegrasyonu</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Güvenli Katılımcı Paneli</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>12 Haftalık Ders Takvimi</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Otomatik Devamsızlık Takibi</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>E-posta Bildirimleri</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Dijital Sertifika Sistemi</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Admin Yönetim Paneli</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Materyal Kütüphanesi</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Next.js + NestJS + PostgreSQL</span>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section id="howit">
+  <div class="sec-wrap sec-center">
+    <div class="sec-label">Süreç</div>
+    <h2 class="sec-title">Nasıl Çalışır?</h2>
+    <p class="sec-sub">Başvurudan sertifikaya kadar her adım otomatize edilmiş, sorunsuz bir deneyim.</p>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <div class="step-icon">📝</div>
+        <div class="step-title">Başvuru</div>
+        <div class="step-desc">Aday form doldurur. Başvuru yönetici paneline düşer, e-posta onayı gönderilir.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <div class="step-icon">✅</div>
+        <div class="step-title">Kabul & Aktivasyon</div>
+        <div class="step-desc">Yönetici başvuruyu onaylar. Katılımcıya otomatik giriş bilgileri gönderilir.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <div class="step-icon">🎥</div>
+        <div class="step-title">Canlı Dersler</div>
+        <div class="step-desc">Haftalık Zoom/Teams dersleri platforma entegre. Tek tıkla katılım, otomatik devam kaydı.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">4</div>
+        <div class="step-icon">🎓</div>
+        <div class="step-title">Sertifika</div>
+        <div class="step-desc">%80+ devam oranıyla program bitirenlere dijital sertifika otomatik oluşturulur.</div>
       </div>
     </div>
   </div>
@@ -312,121 +543,167 @@ footer p{font-size:.78rem;color:rgba(255,255,255,.3);}
 <!-- FEATURES -->
 <section id="features">
   <div class="sec-wrap">
-    <div class="sec-label">Tüm İhtiyaçlar Karşılandı</div>
-    <h2 class="sec-title">Platform Özellikleri</h2>
-    <p class="sec-sub">Landing page'den katılımcı paneline, başvuru yönetiminden canlı ders entegrasyonuna — her şey tek platformda.</p>
+    <div class="sec-label">Platform Özellikleri</div>
+    <h2 class="sec-title">Her Şey Dahil</h2>
+    <p class="sec-sub">Landing page'den admin paneline, canlı dersten sertifikaya — eksiksiz platform.</p>
     <div class="feat-grid">
-      <div class="feat-card">
-        <div class="feat-icon" style="background:#eef2ff">🎥</div>
-        <h3>Canlı Ders Entegrasyonu</h3>
-        <p>Zoom veya Teams bağlantılarını güvenli şekilde yönetin. Katılımcılar tek tıkla derse katılır, kayıt linkleri otomatik paylaşılır.</p>
-      </div>
-      <div class="feat-card">
-        <div class="feat-icon" style="background:#f0fdf4">📅</div>
-        <h3>12 Haftalık Takvim</h3>
-        <p>Tüm ders takvimi tek panelden yönetilir. Haftalık konular, tarihler ve materyaller katılımcılara otomatik bildirilir.</p>
-      </div>
-      <div class="feat-card">
-        <div class="feat-icon" style="background:#fff7ed">👥</div>
-        <h3>Başvuru & Kabul Sistemi</h3>
-        <p>Başvuru formu, başvuru yönetim paneli ve kabul/ret süreçleri otomatize edilir. Kabul edilen katılımcılara erişim otomatik açılır.</p>
-      </div>
-      <div class="feat-card">
-        <div class="feat-icon" style="background:#fdf4ff">📁</div>
-        <h3>Materyal Kütüphanesi</h3>
-        <p>Ders notları, ödevler ve kaynaklar hafta hafta düzenlenerek sadece ilgili katılımcılara sunulur.</p>
-      </div>
-      <div class="feat-card">
-        <div class="feat-icon" style="background:#fff1f2">📊</div>
-        <h3>Devamsızlık Takibi</h3>
-        <p>Canlı derse katılım otomatik kaydedilir. Yönetici panelinde katılım raporları ve istatistikler görüntülenir.</p>
-      </div>
-      <div class="feat-card">
-        <div class="feat-icon" style="background:#ecfdf5">🔔</div>
-        <h3>Duyuru & Bildirimler</h3>
-        <p>E-posta ve platform içi bildirimlerle tüm duyurular anlık iletilir. Ders hatırlatmaları otomatik gönderilir.</p>
-      </div>
+      <div class="feat-card"><div class="feat-top-bar" style="background:linear-gradient(90deg,#6366f1,#8b5cf6)"></div><div class="feat-icon" style="background:#eef2ff">🎥</div><h3>Canlı Ders Entegrasyonu</h3><p>Zoom veya Teams bağlantıları admin'den güvenli eklenir. Katılımcılar ders saatinde tek tıkla bağlanır. Bağlantı süresi dolunca otomatik kapanır.</p><span class="feat-tag">Zoom SDK</span></div>
+      <div class="feat-card"><div class="feat-top-bar" style="background:linear-gradient(90deg,#10b981,#06b6d4)"></div><div class="feat-icon" style="background:#f0fdf4">📅</div><h3>Akıllı Takvim Yönetimi</h3><p>12 haftalık program takvimi admin'den düzenlenir. Ders öncesi otomatik e-posta & platform içi hatırlatmalar gönderilir.</p><span class="feat-tag">Otomatik Bildirim</span></div>
+      <div class="feat-card"><div class="feat-top-bar" style="background:linear-gradient(90deg,#f59e0b,#ef4444)"></div><div class="feat-icon" style="background:#fff7ed">👥</div><h3>Başvuru & Kabul Sistemi</h3><p>Başvuru formu, admin onay süreci ve otomatik kabul/ret e-postaları. Kabul edilen adaylara anında erişim açılır.</p><span class="feat-tag">Otomatize</span></div>
+      <div class="feat-card"><div class="feat-top-bar" style="background:linear-gradient(90deg,#8b5cf6,#ec4899)"></div><div class="feat-icon" style="background:#fdf4ff">📁</div><h3>Materyal Kütüphanesi</h3><p>Ders notları, kaynaklar ve ödevler hafta hafta açılır. Sadece ilgili katılımcılar erişir. İndirme loglama mevcuttur.</p><span class="feat-tag">Erişim Kontrolü</span></div>
+      <div class="feat-card"><div class="feat-top-bar" style="background:linear-gradient(90deg,#0284c7,#6366f1)"></div><div class="feat-icon" style="background:#eff6ff">📊</div><h3>Devamsızlık Takibi</h3><p>Canlı derse giriş/çıkış otomatik kaydedilir. %80 altına düşenlere uyarı gönderilir. Admin panelinde detaylı raporlar.</p><span class="feat-tag">Otomatik Log</span></div>
+      <div class="feat-card"><div class="feat-top-bar" style="background:linear-gradient(90deg,#059669,#10b981)"></div><div class="feat-icon" style="background:#ecfdf5">🎓</div><h3>Dijital Sertifika</h3><p>Program sonunda uygun katılımcılara PDF sertifika otomatik oluşturulur ve e-posta ile gönderilir. Doğrulama linki ile orijinallik kanıtlanır.</p><span class="feat-tag">PDF + Doğrulama</span></div>
+      <div class="feat-card"><div class="feat-top-bar" style="background:linear-gradient(90deg,#dc2626,#f59e0b)"></div><div class="feat-icon" style="background:#fff1f2">🔔</div><h3>Gelişmiş Bildirim Sistemi</h3><p>E-posta, platform içi ve SMS (opsiyonel) bildirimleri. Ders hatırlatmaları, duyurular ve materyal güncellemeleri anlık iletilir.</p><span class="feat-tag">SendGrid</span></div>
+      <div class="feat-card"><div class="feat-top-bar" style="background:linear-gradient(90deg,#7c3aed,#4f46e5)"></div><div class="feat-icon" style="background:#f5f3ff">⚙️</div><h3>Güçlü Admin Paneli</h3><p>Başvuru yönetimi, katılımcı takibi, ders içeriği düzenleme, istatistik panosu. Tam kontrol tek ekranda.</p><span class="feat-tag">Full CRUD</span></div>
+      <div class="feat-card"><div class="feat-top-bar" style="background:linear-gradient(90deg,#06b6d4,#0284c7)"></div><div class="feat-icon" style="background:#ecfeff">🔐</div><h3>Güvenli Erişim Sistemi</h3><p>JWT + refresh token, e-posta doğrulama, 2FA desteği. Rol bazlı yetkilendirme: admin, eğitmen, katılımcı.</p><span class="feat-tag">NextAuth.js</span></div>
     </div>
   </div>
 </section>
 
-<!-- DASHBOARD DEMO -->
-<section id="dashboard">
-  <div class="sec-wrap">
-    <div class="sec-label">Katılımcı Paneli — Demo</div>
-    <h2 class="sec-title">Kapalı Katılımcı Paneli</h2>
-    <p class="sec-sub">Kabul edilen katılımcılar güvenli girişin ardından tüm ders içeriklerine, canlı bağlantılara ve materyallere erişir.</p>
-    <div class="dash-wrap">
-      <div class="dash-sidebar">
-        <div class="dash-logo"><div class="dash-logo-icon">▶</div>EduLive</div>
-        <div class="dash-menu-item active"><span class="dash-mi-icon">🏠</span>Dashboard</div>
-        <div class="dash-menu-item"><span class="dash-mi-icon">📅</span>Takvim</div>
-        <div class="dash-menu-item"><span class="dash-mi-icon">🎥</span>Canlı Dersler</div>
-        <div class="dash-menu-item"><span class="dash-mi-icon">📁</span>Materyaller</div>
-        <div class="dash-menu-item"><span class="dash-mi-icon">🔔</span>Duyurular</div>
-        <div class="dash-menu-item"><span class="dash-mi-icon">📊</span>İlerleme</div>
-        <div class="dash-user">
-          <div class="dash-av">AY</div>
-          <div class="dash-user-info">
-            <div class="name">Ayşe Y.</div>
-            <div class="role">Katılımcı</div>
+<!-- PANEL DEMO -->
+<section id="panel">
+  <div class="panel-header">
+    <div class="sec-label">İnteraktif Demo</div>
+    <h2 class="sec-title" style="color:#fff">Paneli Kendiniz Keşfedin</h2>
+    <p class="sec-sub">Katılımcı paneli, admin paneli ve eğitmen görünümü aşağıda demo olarak inceleyebilirsiniz.</p>
+  </div>
+  <div class="panel-shell">
+    <div class="panel-tabs">
+      <button class="ptab active" onclick="switchTab('student')">👨‍🎓 Katılımcı Paneli</button>
+      <button class="ptab" onclick="switchTab('admin')">⚙️ Admin Paneli</button>
+      <button class="ptab" onclick="switchTab('instructor')">👨‍🏫 Eğitmen Görünümü</button>
+    </div>
+    <!-- STUDENT -->
+    <div class="panel-body tab-content active" id="tab-student">
+      <div class="panel-layout">
+        <div class="panel-sidebar">
+          <div class="ps-logo"><div class="ps-logo-ic">▶</div>EduLive</div>
+          <div class="ps-section">Ana Menü</div>
+          <div class="ps-item act"><span class="ps-ic">🏠</span>Dashboard</div>
+          <div class="ps-item"><span class="ps-ic">📅</span>Takvim</div>
+          <div class="ps-item"><span class="ps-ic">🎥</span>Canlı Dersler</div>
+          <div class="ps-item"><span class="ps-ic">📁</span>Materyaller<span class="ps-badge">5</span></div>
+          <div class="ps-item"><span class="ps-ic">🔔</span>Duyurular<span class="ps-badge">3</span></div>
+          <div class="ps-section">Kişisel</div>
+          <div class="ps-item"><span class="ps-ic">📊</span>İlerleme</div>
+          <div class="ps-item"><span class="ps-ic">🎓</span>Sertifikam</div>
+          <div class="ps-item"><span class="ps-ic">⚙️</span>Ayarlar</div>
+          <div class="ps-user"><div class="ps-av">AY</div><div><div class="ps-uname">Ayşe Yılmaz</div><div class="ps-urole">Katılımcı — 3. Kohort</div></div></div>
+        </div>
+        <div class="panel-main">
+          <div class="pm-topbar">
+            <div class="pm-greeting">Merhaba, Ayşe 👋 — Hafta 7</div>
+            <div class="pm-actions">
+              <div class="pm-search"><span style="color:rgba(255,255,255,.3);font-size:.8rem">🔍</span><input placeholder="Ders ara..." readonly></div>
+              <div class="pm-notif-btn">🔔<div class="pm-notif-dot"></div></div>
+            </div>
+          </div>
+          <div class="metrics-grid">
+            <div class="met"><div class="met-n">7<span style="font-size:.9rem;color:rgba(255,255,255,.3)">/12</span></div><div class="met-l">Tamamlanan Ders</div><div class="met-chg up">↑ Bu hafta 1 ders</div></div>
+            <div class="met"><div class="met-n">%92</div><div class="met-l">Devam Oranım</div><div class="met-chg up">↑ Mükemmel</div></div>
+            <div class="met"><div class="met-n">5</div><div class="met-l">Yeni Materyal</div><div class="met-chg warn">→ İncelenmedi</div></div>
+            <div class="met"><div class="met-n">14g</div><div class="met-l">Sertifikaya Kalan</div><div class="met-chg up">↑ 5 hafta daha</div></div>
+          </div>
+          <div class="panel-2col">
+            <div class="pcol">
+              <div class="pcol-title">📅 Ders Takvimi</div>
+              <div class="week-row"><div class="wkn live">7</div><div class="wk-inf"><div class="wk-nm">UX Tasarım İlkeleri</div><div class="wk-dt">Bugün 20:00 — Zoom</div></div><div class="wk-act"><button class="join-sm" onclick="joinLive()">▶ Katıl</button></div></div>
+              <div class="week-row"><div class="wkn done">6</div><div class="wk-inf"><div class="wk-nm">Wireframe & Prototip</div><div class="wk-dt">12 Haz — Kayıt var</div></div><div class="wk-act"><span class="done-sm">✓ Tamamlandı</span></div></div>
+              <div class="week-row"><div class="wkn done">5</div><div class="wk-inf"><div class="wk-nm">Kullanıcı Araştırması</div><div class="wk-dt">5 Haz — Kayıt var</div></div><div class="wk-act"><span class="done-sm">✓ Tamamlandı</span></div></div>
+              <div class="week-row"><div class="wkn next">8</div><div class="wk-inf"><div class="wk-nm">UI Component Sist.</div><div class="wk-dt">26 Haz — Yakında</div></div><div class="wk-act"><span class="lock-sm">🔒</span></div></div>
+              <div class="week-row"><div class="wkn lk">9</div><div class="wk-inf"><div class="wk-nm">Motion Design</div><div class="wk-dt">3 Tem — Kilitli</div></div><div class="wk-act"><span class="lock-sm">🔒</span></div></div>
+            </div>
+            <div class="pcol">
+              <div class="pcol-title">🔔 Son Duyurular</div>
+              <div class="ann-item"><div class="ann-title">Hafta 8 materyalleri eklendi <span class="ann-badge yeni">YENİ</span></div><div class="ann-time">2 saat önce</div></div>
+              <div class="ann-item"><div class="ann-title">Ek kaynak: Figma şablonları <span class="ann-badge yeni">YENİ</span></div><div class="ann-time">Dün</div></div>
+              <div class="ann-item"><div class="ann-title">Hafta 7 ders notu paylaşıldı</div><div class="ann-time">2 gün önce</div></div>
+              <div class="ann-item"><div class="ann-title">3. Kohort başvuruları açıldı</div><div class="ann-time">1 hafta önce</div></div>
+              <div style="margin-top:1rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,.06);">
+                <div class="pcol-title">📊 Haftalık Katılım</div>
+                <div class="chart-bars">
+                  <div class="cbar" style="height:60%"></div>
+                  <div class="cbar" style="height:80%"></div>
+                  <div class="cbar done" style="height:100%"></div>
+                  <div class="cbar" style="height:70%"></div>
+                  <div class="cbar" style="height:90%"></div>
+                  <div class="cbar" style="height:75%"></div>
+                  <div class="cbar active" style="height:100%"></div>
+                </div>
+                <div class="chart-labels"><span class="clb">H1</span><span class="clb">H2</span><span class="clb">H3</span><span class="clb">H4</span><span class="clb">H5</span><span class="clb">H6</span><span class="clb">H7</span></div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
-      <div class="dash-content">
-        <div class="dash-header">
-          <h2>Merhaba, Ayşe 👋</h2>
-          <div class="dash-search">
-            <span style="color:var(--muted);font-size:.85rem">🔍</span>
-            <input placeholder="Ders ara..." readonly>
+    </div>
+    <!-- ADMIN -->
+    <div class="panel-body tab-content" id="tab-admin">
+      <div class="panel-main" style="padding:1.5rem;">
+        <div class="pm-topbar">
+          <div class="pm-greeting">⚙️ Admin Paneli — 3. Kohort</div>
+          <div class="pm-actions">
+            <div class="pm-notif-btn">🔔<div class="pm-notif-dot"></div></div>
           </div>
         </div>
-        <div class="metrics-row">
-          <div class="metric-card"><div class="metric-n">7/12</div><div class="metric-l">Tamamlanan Ders</div><div class="metric-chg up">↑ Bu hafta 1 ders</div></div>
-          <div class="metric-card"><div class="metric-n">%92</div><div class="metric-l">Devam Oranı</div><div class="metric-chg up">↑ Mükemmel</div></div>
-          <div class="metric-card"><div class="metric-n">5</div><div class="metric-l">Bekleyen Materyal</div><div class="metric-chg" style="color:var(--orange)">→ İncelenmedi</div></div>
-          <div class="metric-card"><div class="metric-n">3</div><div class="metric-l">Yeni Duyuru</div><div class="metric-chg" style="color:var(--red)">! Okunmadı</div></div>
+        <div class="metrics-grid">
+          <div class="met"><div class="met-n">38</div><div class="met-l">Aktif Katılımcı</div><div class="met-chg up">↑ 2 bu hafta</div></div>
+          <div class="met"><div class="met-n">12</div><div class="met-l">Bekleyen Başvuru</div><div class="met-chg warn">→ İncelenmeli</div></div>
+          <div class="met"><div class="met-n">%91</div><div class="met-l">Ortalama Devam</div><div class="met-chg up">↑ İyi seviye</div></div>
+          <div class="met"><div class="met-n">127</div><div class="met-l">Toplam Mezun</div><div class="met-chg up">↑ 2 kohort</div></div>
         </div>
-        <div class="schedule-title">Bu Haftanın Takvimi</div>
-        <div class="week-item active-week">
-          <div class="wk-num live">7</div>
-          <div class="wk-info">
-            <div class="wk-name">UX Tasarım İlkeleri</div>
-            <div class="wk-meta">Bugün 20:00 — Zoom</div>
+        <div class="admin-wrap" style="margin-bottom:1rem;">
+          <div class="admin-header">
+            <div class="admin-title">Başvuru Yönetimi</div>
+            <button class="admin-btn">+ Toplu Kabul</button>
           </div>
-          <button class="join-btn" onclick="joinDemo()">▶ Katıl</button>
+          <div class="table-head"><div>Aday</div><div>Tarih</div><div>Kaynak</div><div>Durum</div><div>İşlem</div></div>
+          <div class="table-row"><div class="tr-user"><div class="tr-av" style="background:#6366f1">ME</div><div class="tr-nm">Mehmet E.</div></div><div class="tr-val">23 Haz</div><div class="tr-val">Form</div><div><span class="status-pill sp-pending">Bekliyor</span></div><div><button class="admin-btn" style="font-size:.65rem;padding:.25rem .6rem" onclick="acceptApp()">Kabul</button></div></div>
+          <div class="table-row"><div class="tr-user"><div class="tr-av" style="background:#ec4899">ZK</div><div class="tr-nm">Zeynep K.</div></div><div class="tr-val">22 Haz</div><div class="tr-val">Form</div><div><span class="status-pill sp-active">Kabul</span></div><div><span style="font-size:.7rem;color:rgba(255,255,255,.3)">Aktif</span></div></div>
+          <div class="table-row"><div class="tr-user"><div class="tr-av" style="background:#10b981">CA</div><div class="tr-nm">Can A.</div></div><div class="tr-val">21 Haz</div><div class="tr-val">Referans</div><div><span class="status-pill sp-pending">Bekliyor</span></div><div><button class="admin-btn" style="font-size:.65rem;padding:.25rem .6rem" onclick="acceptApp()">Kabul</button></div></div>
+          <div class="table-row"><div class="tr-user"><div class="tr-av" style="background:#f59e0b">BY</div><div class="tr-nm">Burak Y.</div></div><div class="tr-val">20 Haz</div><div class="tr-val">Form</div><div><span class="status-pill sp-active">Kabul</span></div><div><span style="font-size:.7rem;color:rgba(255,255,255,.3)">Aktif</span></div></div>
         </div>
-        <div class="week-item">
-          <div class="wk-num done">6</div>
-          <div class="wk-info">
-            <div class="wk-name">Wireframe & Prototipleme</div>
-            <div class="wk-meta">12 Haz — Kayıt mevcut</div>
+        <div class="admin-wrap">
+          <div class="admin-header">
+            <div class="admin-title">Devam Takibi — Hafta 7</div>
+            <button class="admin-btn">Rapor İndir</button>
           </div>
-          <span style="font-size:.7rem;color:var(--green);margin-left:auto;">● Tamamlandı</span>
+          <div class="att-list">
+            <div class="att-row"><div class="att-av2" style="background:#6366f1">AY</div><div class="att-nm">Ayşe Y.</div><div class="att-rate high">%92</div></div>
+            <div class="att-row"><div class="att-av2" style="background:#ec4899">MK</div><div class="att-nm">Mert K.</div><div class="att-rate high">%88</div></div>
+            <div class="att-row"><div class="att-av2" style="background:#10b981">ZD</div><div class="att-nm">Zeynep D.</div><div class="att-rate high">%84</div></div>
+            <div class="att-row"><div class="att-av2" style="background:#f59e0b">CA</div><div class="att-nm">Can A.</div><div class="att-rate med">%72</div></div>
+            <div class="att-row"><div class="att-av2" style="background:#dc2626">OE</div><div class="att-nm">Onur E.</div><div class="att-rate low">%58 ⚠</div></div>
+          </div>
         </div>
-        <div class="week-item">
-          <div class="wk-num done">5</div>
-          <div class="wk-info">
-            <div class="wk-name">Kullanıcı Araştırması</div>
-            <div class="wk-meta">5 Haz — Kayıt mevcut</div>
-          </div>
-          <span style="font-size:.7rem;color:var(--green);margin-left:auto;">● Tamamlandı</span>
+      </div>
+    </div>
+    <!-- INSTRUCTOR -->
+    <div class="panel-body tab-content" id="tab-instructor">
+      <div class="panel-main" style="padding:1.5rem;">
+        <div class="pm-topbar">
+          <div class="pm-greeting">👨‍🏫 Eğitmen Paneli — Dr. Ahmet Yıldız</div>
         </div>
-        <div class="week-item">
-          <div class="wk-num next">8</div>
-          <div class="wk-info">
-            <div class="wk-name">UI Component Sistemleri</div>
-            <div class="wk-meta">26 Haz — Yakında</div>
-          </div>
-          <span class="lock-icon">🔒</span>
+        <div class="metrics-grid">
+          <div class="met"><div class="met-n">38</div><div class="met-l">Aktif Öğrenci</div><div class="met-chg up">↑ Tam kapasite</div></div>
+          <div class="met"><div class="met-n">7/12</div><div class="met-l">Tamamlanan Ders</div><div class="met-chg up">↑ Yarıya gelindi</div></div>
+          <div class="met"><div class="met-n">4.9</div><div class="met-l">Ders Puanı</div><div class="met-chg up">↑ Mükemmel</div></div>
+          <div class="met"><div class="met-n">15</div><div class="met-l">Bekl. Soru</div><div class="met-chg warn">→ Cevaplandırılacak</div></div>
         </div>
-        <div class="week-item">
-          <div class="wk-num locked">9</div>
-          <div class="wk-info">
-            <div class="wk-name">Motion Design</div>
-            <div class="wk-meta">3 Tem — Yakında</div>
+        <div class="panel-2col">
+          <div class="pcol">
+            <div class="pcol-title">📅 Ders Planım</div>
+            <div class="week-row"><div class="wkn live">7</div><div class="wk-inf"><div class="wk-nm">UX Tasarım İlkeleri</div><div class="wk-dt">Bugün 20:00 — Hazır</div></div><div class="wk-act"><button class="join-sm" onclick="joinLive()">▶ Başlat</button></div></div>
+            <div class="week-row"><div class="wkn next">8</div><div class="wk-inf"><div class="wk-nm">UI Component Sist.</div><div class="wk-dt">26 Haz — Hazırlanıyor</div></div><div class="wk-act"><button class="admin-btn" style="font-size:.65rem;padding:.3rem .7rem" onclick="showNotif('📝','Ders İçeriği','Hafta 8 içeriği düzenleyiciye açıldı.')">Düzenle</button></div></div>
+            <div class="week-row"><div class="wkn next">9</div><div class="wk-inf"><div class="wk-nm">Motion Design</div><div class="wk-dt">3 Tem — Planlandı</div></div><div class="wk-act"><span class="lock-sm">📋</span></div></div>
           </div>
-          <span class="lock-icon">🔒</span>
+          <div class="pcol">
+            <div class="pcol-title">💬 Öğrenci Soruları</div>
+            <div class="ann-item"><div class="ann-title">Figma auto-layout farkı nedir? <span class="ann-badge yeni">YENİ</span></div><div class="ann-time">Ayşe Y. — 1 saat önce</div></div>
+            <div class="ann-item"><div class="ann-title">Heuristic evaluation örnek link? <span class="ann-badge yeni">YENİ</span></div><div class="ann-time">Mert K. — 3 saat önce</div></div>
+            <div class="ann-item"><div class="ann-title">Prototype sharing nasıl yapılır?</div><div class="ann-time">Zeynep D. — Dün</div></div>
+            <div style="margin-top:.8rem;"><button class="admin-btn" style="width:100%;text-align:center" onclick="showNotif('💬','Sorular','Soru-cevap forumu açıldı.')">Tüm Soruları Gör (15)</button></div>
+          </div>
         </div>
       </div>
     </div>
@@ -436,143 +713,208 @@ footer p{font-size:.78rem;color:rgba(255,255,255,.3);}
 <!-- APPLY -->
 <section id="apply">
   <div class="sec-wrap">
-    <div class="sec-label">Programa Katıl</div>
+    <div class="sec-label">3. Kohort — Başvurular Açık</div>
     <h2 class="sec-title">Başvuru Formu</h2>
-    <p class="sec-sub">Başvurunuz incelendikten sonra kabul e-postası ile platform erişiminiz aktif edilir.</p>
+    <p class="sec-sub">Kontenjan sınırlıdır. Başvurunuz 2-3 iş günü içinde değerlendirilir, kabul e-postasıyla erişiminiz aktif edilir.</p>
     <div class="apply-grid">
-      <div class="apply-info">
-        <div class="info-item">
-          <div class="info-icon" style="background:#eef2ff">📋</div>
-          <div><h4>Başvuru Değerlendirme</h4><p>Başvurular 2-3 iş günü içinde değerlendirilir. Kabul edilen katılımcılara e-posta ile bildirim gönderilir.</p></div>
-        </div>
-        <div class="info-item">
-          <div class="info-icon" style="background:#f0fdf4">🔐</div>
-          <div><h4>Güvenli Erişim</h4><p>Kabul sonrası oluşturulan kişisel hesapla platforma erişilir. Ders bağlantıları sadece aktif katılımcılara görünür.</p></div>
-        </div>
-        <div class="info-item">
-          <div class="info-icon" style="background:#fff7ed">📅</div>
-          <div><h4>12 Haftalık Yolculuk</h4><p>Her hafta Pazartesi ve Perşembe akşamları 2 saat canlı ders. Toplam 24 saat eğitim içeriği.</p></div>
-        </div>
-        <div class="info-item">
-          <div class="info-icon" style="background:#fdf4ff">🎓</div>
-          <div><h4>Sertifika</h4><p>Programı tamamlayan %80+ devam oranına sahip katılımcılara dijital sertifika verilir.</p></div>
+      <div class="apply-left">
+        <div class="prog-item"><div class="prog-item-num">1</div><div><h4>Başvuru Formu</h4><p>Bilgilerinizi ve motivasyonunuzu kısaca paylaşın. Tüm başvurular eşit değerlendirilir.</p></div></div>
+        <div class="prog-item"><div class="prog-item-num">2</div><div><h4>Değerlendirme</h4><p>Başvurunuz 2-3 iş günü içinde incelenir. Kabul veya bekleme listesi kararı e-posta ile bildirilir.</p></div></div>
+        <div class="prog-item"><div class="prog-item-num">3</div><div><h4>Erişim Aktivasyonu</h4><p>Kabul edildikten sonra platforma giriş bilgileriniz otomatik oluşturulur ve gönderilir.</p></div></div>
+        <div class="prog-item"><div class="prog-item-num">4</div><div><h4>Programa Başlangıç</h4><p>İlk ders gününde platforma girin, canlı derse katılın. Yolculuk başlıyor!</p></div></div>
+        <div class="cohort-box">
+          <h4>3. Kohort Detayları</h4>
+          <div class="cohort-info">
+            <div class="ci"><div class="ci-n">14 Tem</div><div class="ci-l">Başlangıç</div></div>
+            <div class="ci"><div class="ci-n">40</div><div class="ci-l">Kontenjan</div></div>
+            <div class="ci"><div class="ci-n">12</div><div class="ci-l">Hafta</div></div>
+            <div class="ci"><div class="ci-n">2×</div><div class="ci-l">Haftalık Ders</div></div>
+          </div>
         </div>
       </div>
-      <div class="apply-form">
-        <h3>Başvuru Formu</h3>
-        <div class="form-row-2">
+      <div class="apply-form-box">
+        <div class="aform-title">📝 Başvuru Formu</div>
+        <div class="form-2col">
           <div class="form-group"><label>Ad</label><input type="text" placeholder="Adınız"></div>
           <div class="form-group"><label>Soyad</label><input type="text" placeholder="Soyadınız"></div>
         </div>
-        <div class="form-group"><label>E-posta</label><input type="email" placeholder="ornek@email.com"></div>
-        <div class="form-group"><label>Telefon</label><input type="tel" placeholder="0555 000 00 00"></div>
-        <div class="form-group"><label>Meslek / Pozisyon</label><input type="text" placeholder="UX Tasarımcı, Yazılımcı..."></div>
-        <div class="form-group">
-          <label>Programa Katılma Amacınız</label>
-          <select><option>Seçin...</option><option>Kariyer gelişimi</option><option>Yeni beceri edinme</option><option>Sektör değişikliği</option><option>Freelance çalışmak</option></select>
+        <div class="form-group"><label>E-posta Adresi</label><input type="email" placeholder="ornek@email.com"></div>
+        <div class="form-2col">
+          <div class="form-group"><label>Telefon</label><input type="tel" placeholder="0555 000 00 00"></div>
+          <div class="form-group"><label>Şehir</label><input type="text" placeholder="İstanbul"></div>
         </div>
-        <div class="form-group"><label>Kısa Tanıtım</label><textarea placeholder="Kendinizi kısaca tanıtın, neden başvurduğunuzu yazın..."></textarea></div>
-        <button class="apply-btn" onclick="submitApply()">Başvuruyu Gönder</button>
-        <p class="form-note">Başvurunuz 2-3 iş günü içinde değerlendirilir. Spam göndermiyoruz.</p>
+        <div class="form-group"><label>Meslek / Ünvan</label><input type="text" placeholder="UX Tasarımcı, Yazılımcı..."></div>
+        <div class="form-group">
+          <label>Programa Katılma Amacı</label>
+          <select><option>Seçiniz...</option><option>Kariyer gelişimi</option><option>Yeni beceri edinme</option><option>Sektör değişikliği</option><option>Freelance çalışmak</option><option>Proje geliştirme</option></select>
+        </div>
+        <div class="form-group"><label>Bizi Nereden Duydunuz?</label><select><option>Seçiniz...</option><option>Sosyal medya</option><option>Arkadaş tavsiyesi</option><option>Google</option><option>LinkedIn</option><option>Daha önce katıldım</option></select></div>
+        <div class="form-group"><label>Motivasyon / Kendinizi Tanıtın</label><textarea placeholder="Bu programa neden başvurduğunuzu, hedeflerinizi kısaca paylaşın..."></textarea></div>
+        <div class="form-checklist">
+          <label><input type="checkbox"> Program takvimini (Pazartesi & Perşembe 20:00) onaylıyorum</label>
+          <label><input type="checkbox"> Platformun kullanım koşullarını okudum, kabul ediyorum</label>
+        </div>
+        <button class="apply-submit" onclick="submitApply()">Başvuruyu Gönder →</button>
+        <p class="form-note">🔒 Bilgileriniz güvende. Spam göndermiyoruz.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- TECH -->
-<section id="tech">
-  <div class="sec-wrap">
-    <div class="sec-label">Teknik Altyapı</div>
-    <h2 class="sec-title">Kullanılan Teknolojiler</h2>
-    <p class="sec-sub">Next.js frontend, NestJS backend ve PostgreSQL ile modern, ölçeklenebilir mimari. İleride LMS, quiz ve sertifika modülleri eklenebilir.</p>
-    <div class="tech-grid">
-      <div class="tech-card"><div class="tech-logo">⚛️</div><div class="tech-name">Next.js 14</div><div class="tech-desc">React Frontend</div></div>
-      <div class="tech-card"><div class="tech-logo">🟢</div><div class="tech-name">NestJS</div><div class="tech-desc">Node.js Backend</div></div>
-      <div class="tech-card"><div class="tech-logo">🐘</div><div class="tech-name">PostgreSQL</div><div class="tech-desc">İlişkisel DB</div></div>
-      <div class="tech-card"><div class="tech-logo">🎥</div><div class="tech-name">Zoom SDK</div><div class="tech-desc">Canlı Ders</div></div>
-      <div class="tech-card"><div class="tech-logo">🔐</div><div class="tech-name">NextAuth.js</div><div class="tech-desc">Auth & Session</div></div>
-      <div class="tech-card"><div class="tech-logo">⚡</div><div class="tech-name">Redis</div><div class="tech-desc">Cache & Queue</div></div>
-      <div class="tech-card"><div class="tech-logo">☁️</div><div class="tech-name">AWS S3</div><div class="tech-desc">Video Storage</div></div>
-      <div class="tech-card"><div class="tech-logo">📧</div><div class="tech-name">SendGrid</div><div class="tech-desc">E-posta Sistemi</div></div>
+<!-- PRICING -->
+<section id="pricing">
+  <div class="sec-wrap sec-center">
+    <div class="sec-label">Fiyatlandırma</div>
+    <h2 class="sec-title">Platform Paketleri</h2>
+    <p class="sec-sub">Programınızın büyüklüğüne göre esnek paketler. Tüm paketlere 1 yıl bakım/destek dahildir.</p>
+    <div class="price-grid">
+      <div class="price-card">
+        <div class="price-plan">Starter</div>
+        <div class="price-n">₺45.000 <span>/tek seferlik</span></div>
+        <div class="price-desc">Tek kohort, temel özellikler. Küçük gruplar için ideal başlangıç paketi.</div>
+        <div class="price-divider"></div>
+        <div class="price-feat">Landing page + Başvuru formu</div>
+        <div class="price-feat">Katılımcı paneli (50 kullanıcı)</div>
+        <div class="price-feat">Zoom link entegrasyonu</div>
+        <div class="price-feat">12 haftalık takvim</div>
+        <div class="price-feat">E-posta bildirimleri</div>
+        <div class="price-feat no">Admin paneli (basit)</div>
+        <div class="price-feat no">Sertifika sistemi</div>
+        <div class="price-feat no">Quiz / ödev modülü</div>
+        <button class="price-btn out" onclick="scrollTo('apply')">Başvur</button>
+      </div>
+      <div class="price-card popular">
+        <div class="popular-badge">✦ EN POPÜLER</div>
+        <div class="price-plan">Professional</div>
+        <div class="price-n">₺85.000 <span>/tek seferlik</span></div>
+        <div class="price-desc">İş ilanındaki tüm özellikler dahil. Büyüyen programlar için eksiksiz çözüm.</div>
+        <div class="price-divider"></div>
+        <div class="price-feat">Landing page + Başvuru yönetimi</div>
+        <div class="price-feat">Tam özellikli katılımcı paneli</div>
+        <div class="price-feat">Zoom SDK entegrasyonu</div>
+        <div class="price-feat">Gelişmiş admin paneli</div>
+        <div class="price-feat">Devamsızlık takibi + raporlar</div>
+        <div class="price-feat">Dijital sertifika sistemi</div>
+        <div class="price-feat">150.000 TL bütçeye uygun</div>
+        <div class="price-feat">1 yıl bakım + destek dahil</div>
+        <button class="price-btn fill" onclick="scrollTo('apply')">Teklif Al</button>
+      </div>
+      <div class="price-card">
+        <div class="price-plan">Enterprise</div>
+        <div class="price-n">₺130.000+ <span>/tek seferlik</span></div>
+        <div class="price-desc">Çoklu kohort, gelişmiş LMS, quiz, ödev ve raporlama ile tam ölçeklenebilir platform.</div>
+        <div class="price-divider"></div>
+        <div class="price-feat">Professional'ın tümü</div>
+        <div class="price-feat">Çoklu kohort yönetimi</div>
+        <div class="price-feat">LMS modülü (quiz/ödev)</div>
+        <div class="price-feat">Gelişmiş analitik dashboard</div>
+        <div class="price-feat">Video depolama (AWS S3)</div>
+        <div class="price-feat">Beyaz etiket / özel domain</div>
+        <div class="price-feat">2 yıl bakım + öncelikli destek</div>
+        <button class="price-btn out" onclick="scrollTo('apply')">Görüşelim</button>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- REVIEWS -->
+<!-- TESTIMONIALS -->
 <section id="reviews">
-  <div class="sec-wrap">
-    <div class="sec-label">Katılımcı Yorumları</div>
-    <h2 class="sec-title">Neler Dediler?</h2>
+  <div class="sec-wrap sec-center">
+    <div class="sec-label">Referanslar</div>
+    <h2 class="sec-title">Katılımcılar Ne Dedi?</h2>
+    <p class="sec-sub">1. ve 2. kohortu tamamlayan katılımcıların deneyimleri.</p>
     <div class="rev-grid">
-      <div class="rev-card">
-        <div class="rev-stars">★★★★★</div>
-        <p class="rev-text">"Platform son derece kullanışlı. Canlı ders bağlantıları tek tıkla açılıyor, materyaller her hafta zamanında geliyor. Teknik sorun yaşamadım."</p>
-        <div class="rev-user"><div class="rev-av" style="background:linear-gradient(135deg,#6366f1,#8b5cf6)">SE</div><div><div class="rev-name">Selin E.</div><div class="rev-role">UX Tasarımcı — 2. Kohort</div></div></div>
-      </div>
-      <div class="rev-card">
-        <div class="rev-stars">★★★★★</div>
-        <p class="rev-text">"Başvuru sürecinden kabule kadar her şey çok hızlı ve şeffaf işledi. Ders kayıtlarına her zaman erişebilmek büyük avantaj."</p>
-        <div class="rev-user"><div class="rev-av" style="background:linear-gradient(135deg,#ec4899,#f43f5e)">BA</div><div><div class="rev-name">Burak A.</div><div class="rev-role">Product Manager — 1. Kohort</div></div></div>
-      </div>
-      <div class="rev-card">
-        <div class="rev-stars">★★★★★</div>
-        <p class="rev-text">"Yönetim paneli çok sezgisel. Devam takibimi görebilmek, duyuruları anında almak motivasyonumu artırdı. Harika bir deneyimdi."</p>
-        <div class="rev-user"><div class="rev-av" style="background:linear-gradient(135deg,#10b981,#06b6d4)">NÇ</div><div><div class="rev-name">Nur Ç.</div><div class="rev-role">Frontend Dev — 2. Kohort</div></div></div>
-      </div>
+      <div class="rev-card"><div class="rev-stars">★★★★★</div><p class="rev-text">"Platform son derece kullanışlı. Canlı ders bağlantıları tam saatinde açılıyor, materyaller hep hazır. Teknik sorun yaşamadım."</p><div class="rev-bottom"><div class="rev-av" style="background:linear-gradient(135deg,#6366f1,#8b5cf6)">SE</div><div><div class="rev-name">Selin E.</div><div class="rev-role">UX Tasarımcı</div></div><div class="rev-cohort">1. Kohort</div></div></div>
+      <div class="rev-card"><div class="rev-stars">★★★★★</div><p class="rev-text">"Başvurudan kabule kadar her şey hızlı işledi. Devam takibimi görebilmek motivasyonumu artırdı. Sertifikamı aldım!"</p><div class="rev-bottom"><div class="rev-av" style="background:linear-gradient(135deg,#ec4899,#f43f5e)">BA</div><div><div class="rev-name">Burak A.</div><div class="rev-role">Product Manager</div></div><div class="rev-cohort">1. Kohort</div></div></div>
+      <div class="rev-card"><div class="rev-stars">★★★★★</div><p class="rev-text">"Ders kayıtlarına istediğim zaman erişmek çok değerliydi. Admin paneli çok sezgisel, her şey tek ekranda."</p><div class="rev-bottom"><div class="rev-av" style="background:linear-gradient(135deg,#10b981,#06b6d4)">NÇ</div><div><div class="rev-name">Nur Ç.</div><div class="rev-role">Frontend Developer</div></div><div class="rev-cohort">2. Kohort</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="sec-wrap sec-center">
+    <div class="sec-label">Sık Sorulanlar</div>
+    <h2 class="sec-title">Merak Edilenler</h2>
+    <div class="faq-grid" style="text-align:left;">
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Platform hangi video konferans araçlarıyla çalışır? <span class="faq-chevron">▼</span></div><div class="faq-a">Zoom (SDK dahil), Microsoft Teams ve Google Meet ile tam entegrasyon sağlanır. Bağlantılar admin'den güvenli şekilde sisteme eklenir, öğrencilere sadece ders saatinde görünür.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Mevcut sunucuya kurulum nasıl yapılır? <span class="faq-chevron">▼</span></div><div class="faq-a">Ubuntu sunucunuza Docker veya doğrudan kurulum yapılır. Node.js, PostgreSQL, Redis kurulumu ve SSL yapılandırması dahildir. Tüm kurulum sürecinde yanınızdayız.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">1 yıllık bakım/destek kapsamında neler var? <span class="faq-chevron">▼</span></div><div class="faq-a">Kritik hata düzeltmeleri (24 saat), güvenlik güncellemeleri, teknik destek (iş günleri e-posta), küçük içerik güncellemeleri ve yıllık performans raporu dahildir.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">İleride LMS, quiz ve sertifika eklenebilir mi? <span class="faq-chevron">▼</span></div><div class="faq-a">Evet. Mimari modüler tasarlandığından quiz, ödev, sertifika, gelişmiş raporlama ve çoklu kohort desteği kolayca eklenebilir. Enterprise paket bu özellikleri kapsamaktadır.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Kod teslimi ve dokümantasyon? <span class="faq-chevron">▼</span></div><div class="faq-a">Tüm kaynak kodu GitHub private repo üzerinden teslim edilir. API dokümantasyonu (Swagger), deployment kılavuzu ve geliştirici README dosyaları dahildir.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">150.000 TL bütçeye uygun mu? <span class="faq-chevron">▼</span></div><div class="faq-a">Professional paket (₺85.000) iş ilanındaki tüm özellikleri karşılar ve bütçeniz dahilindedir. Kalan bütçeyle hosting kurulumu, domain ve Zoom lisansı için danışmanlık sağlanır.</div></div>
     </div>
   </div>
 </section>
 
 <!-- CTA -->
-<section id="cta-sec">
-  <div class="sec-wrap" style="text-align:center;">
+<section id="cta-final">
+  <div class="cta-bg-glow"></div>
+  <div class="cta-inner">
     <div class="sec-label">Projeyi Başlatalım</div>
-    <h2 class="sec-title" style="color:#fff;">Bu Platformu Birlikte Geliştirelim</h2>
-    <p class="sec-sub" style="margin:1rem auto 2rem;max-width:560px;">Next.js + NestJS + PostgreSQL altyapısıyla, Zoom entegrasyonu ve tam özellikli yönetim paneli dahil — anahtar teslim teslim. 150.000 TL bütçe kapsamında değerlendirme için hemen teklif alın.</p>
-    <div>
+    <h2 class="sec-title">Platformunuzu Birlikte Geliştirelim</h2>
+    <p>Next.js + NestJS + PostgreSQL, Zoom entegrasyonu, tam admin paneli ve 1 yıl bakım/destek dahil. 150.000 TL bütçenize uygun Professional paket için hemen iletişime geçin.</p>
+    <div class="cta-btns">
       <a href="https://www.bionluk.com" target="_blank"><button class="btn-white">Teklif Al</button></a>
-      <button class="btn-white-out" onclick="document.getElementById('dashboard').scrollIntoView({behavior:'smooth'})">Panel Demosunu Gör</button>
+      <button class="btn-ghost-w" onclick="scrollTo('panel')">Panel Demosunu Gör</button>
     </div>
+    <div class="cta-guarantee">🔒 Güvenli ödeme &nbsp;·&nbsp; 📋 Sözleşmeli çalışma &nbsp;·&nbsp; 🛡️ 1 yıl destek</div>
   </div>
 </section>
 
 <footer>
-  <div class="footer-logo"><div style="width:22px;height:22px;background:linear-gradient(135deg,#4f46e5,#7c3aed);border-radius:6px;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:.65rem;margin-right:.4rem">▶</div>EduLive</div>
-  <p>Demo site — juniorusaa.github.io/edulive</p>
-  <div class="footer-links">
-    <a href="#features">Özellikler</a>
-    <a href="#apply">Başvuru</a>
-    <a href="#tech">Teknoloji</a>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo" style="color:#fff;margin-bottom:.8rem;"><div class="logo-icon">▶</div>EduLive</div>
+      <p>Modern canlı eğitim platformu. Başvurudan sertifikaya tam çözüm.</p>
+    </div>
+    <div class="footer-col"><h4>Platform</h4><a href="#features">Özellikler</a><a href="#panel">Panel Demo</a><a href="#pricing">Fiyatlar</a><a href="#reviews">Referanslar</a></div>
+    <div class="footer-col"><h4>Teknoloji</h4><a href="#">Next.js 14</a><a href="#">NestJS</a><a href="#">PostgreSQL</a><a href="#">Zoom SDK</a></div>
+    <div class="footer-col"><h4>İletişim</h4><a href="https://www.bionluk.com" target="_blank">Bionluk Profili</a><a href="#apply">Başvuru Formu</a><a href="#faq">SSS</a></div>
+  </div>
+  <div class="footer-bottom">
+    <p>Demo site — juniorusaa.github.io/edulive</p>
+    <div class="footer-links"><a href="#features">Özellikler</a><a href="#apply">Başvuru</a><a href="#">Gizlilik</a></div>
   </div>
 </footer>
 
-<!-- NOTIFICATION -->
-<div class="notif" id="notif">
-  <div class="notif-icon" id="notifIcon">🎉</div>
-  <div class="notif-text"><div class="title" id="notifTitle">Bildirim</div><div class="body" id="notifBody">Mesaj</div></div>
-  <button class="notif-close" onclick="document.getElementById('notif').classList.remove('show')">×</button>
+<!-- NOTIF -->
+<div class="notif-popup" id="notif">
+  <div class="np-icon" id="nIcon">🔔</div>
+  <div class="np-body"><div class="np-title" id="nTitle">Bildirim</div><div class="np-msg" id="nMsg">Mesaj</div></div>
+  <button class="np-close" onclick="document.getElementById('notif').classList.remove('show')">×</button>
 </div>
 
 <script>
-function showNotif(icon, title, body){
-  document.getElementById('notifIcon').textContent=icon;
-  document.getElementById('notifTitle').textContent=title;
-  document.getElementById('notifBody').textContent=body;
+function scrollTo(id){document.getElementById(id).scrollIntoView({behavior:'smooth'});}
+function closeMob(){document.getElementById('mn').classList.remove('open');}
+function showNotif(icon,title,msg){
+  document.getElementById('nIcon').textContent=icon;
+  document.getElementById('nTitle').textContent=title;
+  document.getElementById('nMsg').textContent=msg;
   const n=document.getElementById('notif');
   n.classList.add('show');
-  setTimeout(()=>n.classList.remove('show'),4000);
+  setTimeout(()=>n.classList.remove('show'),4500);
 }
-function joinDemo(){
-  showNotif('🎥','Derse Katılıyorsunuz!','Zoom bağlantısı açılıyor... (Demo)');
+function switchTab(tab){
+  document.querySelectorAll('.ptab').forEach((b,i)=>{
+    const tabs=['student','admin','instructor'];
+    b.classList.toggle('active',tabs[i]===tab);
+  });
+  document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));
+  document.getElementById('tab-'+tab).classList.add('active');
 }
-function showDash(){
-  document.getElementById('dashboard').scrollIntoView({behavior:'smooth'});
-  showNotif('🔐','Katılımcı Paneli','Kabul edilen katılımcılar buradan giriş yapar.');
+function joinLive(){showNotif('🎥','Derse Katılıyorsunuz!','Zoom bağlantısı açılıyor... Hafta 7 — UX Tasarım İlkeleri');}
+function showPanel(){scrollTo('panel');showNotif('🔐','Katılımcı Paneli Demo','Kabul edilen katılımcılar bu panel üzerinden erişir.');}
+function submitApply(){showNotif('✅','Başvurunuz Alındı!','2-3 iş günü içinde e-posta ile geri dönüş yapılacaktır.');}
+function acceptApp(){showNotif('✅','Aday Kabul Edildi','Katılımcıya otomatik giriş bilgileri gönderildi.');}
+function toggleFaq(el){
+  const item=el.parentElement;
+  const wasOpen=item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+  if(!wasOpen)item.classList.add('open');
 }
-function submitApply(){
-  showNotif('✅','Başvurunuz Alındı!','2-3 iş günü içinde e-posta ile bilgi verilecektir.');
-}
-setTimeout(()=>showNotif('🔔','Hafta 7 Dersi Bugün!','UX Tasarım İlkeleri — Saat 20:00'),2000);
+setTimeout(()=>showNotif('🔔','3. Kohort Başlıyor!','14 Temmuz — 32/40 kontenjan doldu. Başvurun!'),2500);
 </script>
 </body>
 </html>
